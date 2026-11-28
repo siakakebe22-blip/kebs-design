@@ -602,3 +602,36 @@ footer a:hover { color: var(--gold); }
 .trust-points span{font-size:13px;color:#5e6676}
 @media(max-width:850px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.trust-section,.trust-promise{padding:65px 6%}.trust-grid,.trust-points{grid-template-columns:1fr}}
+
+
+/* Responsive et performances — page Services */
+.mn-services,.mn-services *{min-width:0}
+.mn-services img{max-width:100%}
+.mn-service-row{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+.mn-service-visual{border-radius:3px;background:#111f36}
+.mn-service-visual img{width:100%;height:clamp(260px,29vw,345px);object-fit:cover;object-position:center}
+.mn-service-copy{min-width:0}
+.mn-service-copy h2{overflow-wrap:normal;hyphens:auto}
+.mn-service-copy ul{padding-left:1.2rem}
+.mn-service-copy li{padding-left:2px}
+.mn-services-hero-image img{object-position:center}
+@media(min-width:801px) and (max-width:1100px){
+  .mn-services-hero,.mn-service-list,.mn-process{padding-left:6%;padding-right:6%}
+  .mn-service-row{gap:4%}
+  .mn-service-copy h2{font-size:clamp(30px,3.5vw,42px)}
+}
+@media(max-width:800px){
+  .mn-service-row{grid-template-columns:minmax(0,1fr);gap:24px}
+  .mn-service-visual img{height:auto;aspect-ratio:16/10;min-height:210px;max-height:320px}
+  .mn-service-copy{padding:0 2px}
+}
+@media(max-width:420px){
+  .mn-services-hero-copy h1{font-size:clamp(34px,10vw,42px);letter-spacing:-1.2px}
+  .mn-service-copy h2{font-size:clamp(29px,8vw,36px)}
+  .mn-service-copy .tag{font-size:9px;letter-spacing:1.3px}
+  .mn-service-copy ul{font-size:12px;line-height:1.85}
+  .mn-service-visual span{left:10px;bottom:10px;padding:8px 10px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mn-service-row:hover .mn-service-visual img{transform:none}
+}
