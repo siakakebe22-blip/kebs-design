@@ -637,6 +637,25 @@ footer a:hover { color: var(--gold); }
 }
 
 
+/* Catalogue de démonstrations — aperçus visuels renforcés */
+.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.demo-card{border-radius:20px;box-shadow:0 14px 38px #101d3c12;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.demo-card:hover{transform:translateY(-8px);box-shadow:0 24px 55px #101d3c20;border-color:#d5ad57}
+.demo-card img{height:clamp(250px,27vw,330px);object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1);background:#e9e5dc}
+.demo-card:hover img{transform:scale(1.045)}
+.demo-card-body{padding:27px 29px 30px}
+.demo-card-body small{display:inline-block;padding:6px 9px;background:#f6f0e2;border-radius:3px;letter-spacing:1.6px}
+.demo-card h3{font-size:clamp(21px,2.2vw,27px);line-height:1.2;margin:14px 0 11px}
+.demo-card p{font-size:14px;min-height:3.4em}
+.demo-card .demo-link{font-size:13px;line-height:1.4}
+.demo-card .demo-link:first-of-type{display:inline-flex;align-items:center;justify-content:center;margin-top:19px;padding:11px 15px;background:#101d3c;color:#fff;border:1px solid #101d3c;border-radius:4px;transition:background .25s,border-color .25s,transform .25s}
+.demo-card .demo-link:first-of-type:hover{background:#b58a32;border-color:#b58a32;color:#101d3c;transform:translateY(-2px)}
+.demo-card .demo-link:not(:first-of-type){margin-left:3px}
+.demo-tools{position:relative;box-shadow:0 12px 32px #101d3c0a}
+.demo-count{font-weight:700}
+@media(max-width:700px){.demo-grid{grid-template-columns:1fr;gap:20px}.demo-card img{height:clamp(220px,62vw,300px)}.demo-card-body{padding:23px}.demo-card p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.demo-card,.demo-card img,.demo-card .demo-link{transition:none}.demo-card:hover,.demo-card:hover img,.demo-card .demo-link:first-of-type:hover{transform:none}}
+
 /* Recherche et filtres de la galerie de démonstrations */
 .demo-tools{margin:0 0 28px;padding:22px;background:#fff;border:1px solid #e8e3d9;border-radius:14px}
 .demo-search-label{display:block;font-weight:800;color:#101d3c;margin-bottom:12px}
