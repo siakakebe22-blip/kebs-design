@@ -148,3 +148,29 @@ document.querySelectorAll(".portfolio-filters").forEach((group) => {
     });
   });
 });
+
+
+// Recherche et filtres de la galerie de démonstrations.
+const demoGrid = document.getElementById("demoGrid");
+if (demoGrid) {
+  const search = document.getElementById("demoSearch");
+  const category = document.getElementById("demoCategory");
+  const count = document.getElementById("demoCount");
+  const cards = [...demoGrid.querySelectorAll(".demo-card")];
+  const updateDemos = () => {
+    const term = (search?.value || "").trim().toLocaleLowerCase("fr");
+    const selected = category?.value || "all";
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesText = card.textContent.toLocaleLowerCase("fr").includes(term);
+      const matchesCategory = selected === "all" || card.dataset.category === selected;
+      const show = matchesText && matchesCategory;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (count) count.textContent = visible + (visible > 1 ? " univers affichés" : " univers affiché");
+  };
+  search?.addEventListener("input", updateDemos);
+  category?.addEventListener("change", updateDemos);
+  updateDemos();
+}
