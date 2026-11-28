@@ -11,7 +11,7 @@
 <circle cx="710" cy="90" r="185" fill="#d9b56d" opacity=".08"/><circle cx="170" cy="485" r="210" fill="#8da3c4" opacity=".07"/>
 <path d="M72 110h170M72 125h105" stroke="#d9b56d" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 <text x="72" y="222" fill="#f7f4ec" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="1">APPLICATIONS</text>
-<text x="72" y="260" fill="#e7c477" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">MOBILES & WEB</text>
+<text x="72" y="260" fill="#e7c477" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">MOBILES &amp; WEB</text>
 <text x="72" y="294" fill="#b8c4d5" font-family="Arial,sans-serif" font-size="13">Des expériences simples, utiles et élégantes.</text>
 <g filter="url(#shadow)" transform="translate(335 48) rotate(-7 112 220)">
  <rect width="224" height="456" rx="35" fill="#050a12" stroke="#d9b56d" stroke-width="3"/>
