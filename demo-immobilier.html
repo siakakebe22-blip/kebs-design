@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Maquette de site immobilier haut de gamme : biens à vendre et à louer, fiches détaillées, galerie photo et demandes de visite.">
+<meta name="theme-color" content="#173b35"><title>TERANGA IMMOBILIER — Trouvez votre lieu de vie | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-immobilier.html">
+<style>
+.immo-page{--forest:#173b35;--deep:#102d29;--sand:#e8ddca;--paper:#faf8f2;--clay:#b56e4d;--ink:#23312d;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+.immo-page .header{background:var(--deep);color:#fff;border:0}.immo-page .site-nav a{color:#f3eee5}.immo-page .site-nav .navbtn{background:var(--sand);color:var(--deep)!important;border-color:var(--sand)}
+.immo-top{background:var(--sand);padding:10px 7%;display:flex;justify-content:space-between;gap:15px;color:var(--forest);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.immo-hero{min-height:650px;display:grid;grid-template-columns:.92fr 1.08fr;background:var(--forest);color:white}
+.immo-copy{padding:85px 7vw 80px 9vw;display:flex;flex-direction:column;justify-content:center}
+.immo-kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#d9c7a7;font-weight:800}
+.immo-copy h1{font-family:Georgia,serif;font-size:clamp(52px,6.5vw,88px);line-height:.96;letter-spacing:-3px;font-weight:400;margin:25px 0}
+.immo-copy h1 em{color:#d8bd91;font-weight:400}
+.immo-copy>p:not(.immo-kicker){font-size:14px;line-height:1.9;color:#d7e1dc;max-width:440px}
+.immo-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.immo-btn{padding:16px 20px;background:var(--sand);color:var(--deep);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.immo-btn.outline{background:transparent;color:#fff;border:1px solid #a7b8af}
+.immo-hero-photo{position:relative;min-height:560px;overflow:hidden}
+.immo-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:immoReveal 1s ease both}
+.immo-hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#173b3544,transparent 45%),linear-gradient(0deg,#102d2966,transparent 50%)}
+.immo-photo-label{position:absolute;z-index:2;bottom:30px;left:30px;padding:12px 16px;border-left:3px solid var(--sand);background:#102d29c9;color:white;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.immo-search{position:relative;z-index:3;margin:-38px auto 0;width:min(1050px,88%);background:#fff;padding:25px;box-shadow:0 18px 50px #102d291a;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
+.immo-search label{display:block;color:#65736d;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.immo-search select{width:100%;height:46px;border:1px solid #d9ded8;background:#fafaf7;color:var(--ink);padding:0 12px;font-size:12px}
+.immo-search button{height:46px;border:0;background:var(--forest);color:#fff;padding:0 22px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.immo-section{padding:95px 8%}
+.immo-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
+.immo-head h2{font-family:Georgia,serif;font-size:clamp(36px,4.5vw,58px);line-height:1.03;font-weight:400;margin:12px 0;color:var(--forest)}
+.immo-head>p{max-width:350px;color:#68746e;font-size:13px;line-height:1.9}
+.immo-listings{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.immo-property{background:#fff;box-shadow:0 10px 30px #193c3210;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.immo-property:hover{transform:translateY(-6px);box-shadow:0 18px 35px #193c3220}
+.immo-property[hidden]{display:none}
+.immo-property-photo{height:235px;position:relative;overflow:hidden}
+.immo-property-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.immo-property:hover img{transform:scale(1.05)}
+.immo-tag{position:absolute;top:14px;left:14px;background:var(--sand);color:var(--forest);padding:8px 11px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.immo-property-body{padding:22px}
+.immo-location{font-size:10px;color:var(--clay);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.immo-property h3{font-family:Georgia,serif;font-size:23px;font-weight:400;margin:10px 0}
+.immo-details{display:flex;gap:15px;flex-wrap:wrap;border-top:1px solid #e8e9e3;padding-top:15px;color:#6b7770;font-size:10px}
+.immo-price{font-size:17px;font-weight:800;color:var(--forest);margin-top:17px}
+.immo-property-body a{display:inline-block;margin-top:15px;color:var(--forest);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--clay);padding-bottom:5px}
+.immo-empty{grid-column:1/-1;padding:35px;text-align:center;background:#f0eee7;color:#69756f;display:none}
+.immo-empty.show{display:block}
+.immo-promo{background:var(--sand);display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.immo-promo-photo{min-height:430px}
+.immo-promo-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.immo-promo-copy{padding:75px 9%;display:flex;flex-direction:column;justify-content:center}
+.immo-promo-copy h2{font-family:Georgia,serif;font-size:clamp(36px,4vw,54px);line-height:1.04;font-weight:400;color:var(--forest);margin:15px 0}
+.immo-promo-copy p{font-size:13px;line-height:1.9;color:#59675f}
+.immo-services{background:var(--deep);color:#fff;padding:85px 8%}
+.immo-services .immo-head h2{color:#fff}.immo-services .immo-head>p{color:#c4d0c9}
+.immo-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.immo-service{border:1px solid #547068;padding:28px 24px;min-height:190px}
+.immo-service b{color:#d8bd91;font-family:Georgia,serif;font-size:28px;font-weight:400}
+.immo-service h3{font-family:Georgia,serif;font-size:23px;font-weight:400;margin:15px 0 9px}
+.immo-service p{font-size:12px;line-height:1.8;color:#c4d0c9}
+.immo-process{padding:95px 8%;display:grid;grid-template-columns:.9fr 1.1fr;gap:9%}
+.immo-process h2{font-family:Georgia,serif;font-size:clamp(36px,4.5vw,58px);line-height:1.03;font-weight:400;color:var(--forest);margin:14px 0}
+.immo-process>div:first-child p:last-child{font-size:13px;line-height:1.9;color:#68746e}
+.immo-steps{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.immo-step{border-top:2px solid var(--clay);padding-top:16px}
+.immo-step strong{font-size:10px;letter-spacing:2px;color:var(--clay)}
+.immo-step h3{font-family:Georgia,serif;font-size:22px;font-weight:400;margin:10px 0}
+.immo-step p{font-size:12px;line-height:1.8;color:#68746e}
+.immo-final{background:var(--forest);color:white;padding:80px 9%;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
+.immo-final h2{font-family:Georgia,serif;font-size:clamp(36px,4.6vw,58px);font-weight:400;line-height:1.03;margin:13px 0;max-width:760px}
+.immo-final p{font-size:13px;line-height:1.9;color:#d6e0da;max-width:620px}
+.immo-final a{padding:18px 22px;background:var(--sand);color:var(--forest);font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.immo-disclaimer{padding:18px 8%;background:#efede6;text-align:center;color:#68746e;font-size:10px;line-height:1.7}
+.immo-page .footer{background:var(--deep);color:#e6eee9}
+@keyframes immoReveal{from{opacity:.55;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@media(max-width:850px){.immo-hero{grid-template-columns:1fr}.immo-copy{padding:75px 7% 55px}.immo-hero-photo{min-height:420px}.immo-search{grid-template-columns:1fr 1fr;margin-top:0;width:100%;padding:25px 7%}.immo-listings{grid-template-columns:1fr 1fr}.immo-section,.immo-process{padding:75px 7%}.immo-head{display:block}.immo-head>p{margin-top:15px}.immo-promo{grid-template-columns:1fr}.immo-promo-photo{min-height:340px}.immo-promo-copy{padding:60px 7%}.immo-services{padding:75px 7%}.immo-process{grid-template-columns:1fr;gap:25px}.immo-final{grid-template-columns:1fr;padding:70px 7%}}
+@media(max-width:540px){.immo-top{font-size:8px;letter-spacing:1px}.immo-copy h1{font-size:57px}.immo-hero-photo{min-height:310px}.immo-search{grid-template-columns:1fr}.immo-listings,.immo-service-grid,.immo-steps{grid-template-columns:1fr}.immo-property-photo{height:230px}.immo-service{min-height:0}}
+@media(prefers-reduced-motion:reduce){.immo-hero-photo img{animation:none}.immo-property,.immo-property-photo img{transition:none}}
+</style>
+</head>
+<body class="immo-page">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="immo-top"><span>TERANGA IMMOBILIER · CONAKRY & AU-DELÀ</span><span>Le bon lieu. Le bon projet.</span></div>
+<main>
+<section class="immo-hero"><div class="immo-copy"><p class="immo-kicker">L'immobilier, en toute clarté</p><h1>Trouvez le lieu<br>de votre <em>prochaine histoire.</em></h1><p>Une expérience digitale soignée pour agences immobilières, promoteurs et professionnels de la location. Présentez vos biens, valorisez chaque détail et facilitez les demandes de visite.</p><div class="immo-cta"><a class="immo-btn" href="#biens">Explorer les biens ↗</a><a class="immo-btn outline" href="contact.html?projet=site-immobilier">Créer mon site</a></div></div><div class="immo-hero-photo"><img src="https://images.unsplash.com/photo-160059 토?auto=format&fit=crop&w=1800&q=85" alt="Villa contemporaine avec jardin et piscine" fetchpriority="high"><span class="immo-photo-label">Des espaces qui vous ressemblent</span></div></section>
+<section class="immo-search" aria-label="Recherche de biens immobiliers">
+<div><label for="immoType">Type de bien</label><select id="immoType"><option value="all">Tous les biens</option><option value="villa">Villa</option><option value="appartement">Appartement</option><option value="terrain">Terrain</option></select></div>
+<div><label for="immoOffer">Transaction</label><select id="immoOffer"><option value="all">Vente & location</option><option value="vente">À vendre</option><option value="location">À louer</option></select></div>
+<div><label for="immoArea">Secteur</label><select id="immoArea"><option value="all">Tous les secteurs</option><option value="conakry">Conakry</option><option value="ratoma">Ratoma</option><option value="kaloum">Kaloum</option></select></div>
+<button id="immoFilter" type="button">Rechercher ↗</button>
+</section>
+<section class="immo-section" id="biens"><div class="immo-head"><div><p class="immo-kicker">Une sélection à découvrir</p><h2>Des biens qui ont du caractère.</h2></div><p>Une présentation claire des annonces : photos, localisation, caractéristiques essentielles et accès direct à la demande de visite.</p></div>
+<div class="immo-listings" id="immoListings">
+<article class="immo-property" data-type="villa" data-offer="vente" data-area="ratoma"><div class="immo-property-photo"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85" alt="Villa contemporaine avec terrasse et jardin" loading="lazy"><span class="immo-tag">À vendre · Villa</span></div><div class="immo-property-body"><span class="immo-location">Ratoma · Conakry</span><h3>Villa contemporaine</h3><div class="immo-details"><span>5 chambres</span><span>4 salles d'eau</span><span>Jardin</span></div><p class="immo-price">Prix sur demande</p><a href="contact.html?projet=site-immobilier">Demander une visite ↗</a></div></article>
+<article class="immo-property" data-type="appartement" data-offer="location" data-area="kaloum"><div class="immo-property-photo"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="Appartement moderne au salon lumineux" loading="lazy"><span class="immo-tag">À louer · Appartement</span></div><div class="immo-property-body"><span class="immo-location">Kaloum · Conakry</span><h3>Appartement lumineux</h3><div class="immo-details"><span>3 pièces</span><span>Balcon</span><span>Parking</span></div><p class="immo-price">Loyer sur demande</p><a href="contact.html?projet=site-immobilier">Demander une visite ↗</a></div></article>
+<article class="immo-property" data-type="terrain" data-offer="vente" data-area="conakry"><div class="immo-property-photo"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Terrain arboré prêt pour un projet immobilier" loading="lazy"><span class="immo-tag">À vendre · Terrain</span></div><div class="immo-property-body"><span class="immo-location">Grand Conakry</span><h3>Terrain à bâtir</h3><div class="immo-details"><span>Surface à préciser</span><span>Accès routier</span><span>Projet libre</span></div><p class="immo-price">Prix sur demande</p><a href="contact.html?projet=site-immobilier">Demander les détails ↗</a></div></article>
+</div><p class="immo-empty" id="immoEmpty">Aucun bien ne correspond à ces filtres. Essayez une autre sélection.</p></section>
+<section class="immo-promo"><div class="immo-promo-photo"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Intérieur raffiné d'une résidence contemporaine" loading="lazy"></div><div class="immo-promo-copy"><p class="immo-kicker">Vendre ou louer avec confiance</p><h2>Chaque bien mérite une présentation remarquable.</h2><p>Photos de qualité, informations structurées, localisation, caractéristiques et formulaire de contact : donnez aux visiteurs les éléments pour avancer sereinement.</p><a class="immo-btn" href="contact.html?projet=site-immobilier">Présenter mon agence ↗</a></div></section>
+<section class="immo-services"><div class="immo-head"><div><p class="immo-kicker">Une présence complète</p><h2>Plus qu'une vitrine d'annonces.</h2></div><p>Une plateforme peut évoluer selon vos activités, votre portefeuille de biens et les besoins de votre équipe.</p></div><div class="immo-service-grid">
+<article class="immo-service"><b>01</b><h3>Catalogue de biens</h3><p>Classement vente/location, catégories, galeries photo et fiches détaillées.</p></article>
+<article class="immo-service"><b>02</b><h3>Demandes de visite</h3><p>Formulaires de contact, prise de rendez-vous et échanges simplifiés.</p></article>
+<article class="immo-service"><b>03</b><h3>Gestion & visibilité</h3><p>Pages de services, présentation de l'agence, référencement et actualités.</p></article>
+</div></section>
+<section class="immo-process"><div><p class="immo-kicker">Un parcours rassurant</p><h2>De la recherche à la visite.</h2><p>Présentez clairement les étapes pour aider vos visiteurs à comprendre comment vous accompagnez vendeurs, bailleurs, acheteurs et locataires.</p></div><div class="immo-steps">
+<article class="immo-step"><strong>ÉTAPE 01</strong><h3>Définir le besoin</h3><p>Type de bien, budget, zone recherchée et critères essentiels.</p></article>
+<article class="immo-step"><strong>ÉTAPE 02</strong><h3>Explorer les annonces</h3><p>Comparer les biens et consulter les informations utiles.</p></article>
+<article class="immo-step"><strong>ÉTAPE 03</strong><h3>Contacter l'agence</h3><p>Poser ses questions et demander des informations complémentaires.</p></article>
+<article class="immo-step"><strong>ÉTAPE 04</strong><h3>Organiser la visite</h3><p>Échanger avec un conseiller et convenir d'un rendez-vous.</p></article>
+</div></section>
+<section class="immo-final"><div><p class="immo-kicker">Votre agence mérite sa plateforme</p><h2>Faites découvrir vos biens sous leur meilleur jour.</h2><p>Adaptons cette maquette à vos annonces réelles, vos coordonnées, vos secteurs et vos méthodes de travail.</p></div><a href="https://wa.me/224624460422?text=Bonjour%20KEB%27S%20Design%2C%20je%20souhaite%20un%20site%20web%20pour%20mon%20agence%20immobili%C3%A8re." target="_blank" rel="noopener noreferrer">Parler de mon projet ↗</a></section>
+<p class="immo-disclaimer">Maquette fictive de démonstration. TERANGA IMMOBILIER, les annonces et les caractéristiques sont des exemples illustratifs ; les photographies sont des visuels d'inspiration et ne représentent pas des biens proposés à la vente ou à la location.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+<script>
+(()=>{const type=document.getElementById('immoType'),offer=document.getElementById('immoOffer'),area=document.getElementById('immoArea'),cards=[...document.querySelectorAll('.immo-property')],empty=document.getElementById('immoEmpty');document.getElementById('immoFilter').addEventListener('click',()=>{let count=0;cards.forEach(card=>{const ok=(type.value==='all'||card.dataset.type===type.value)&&(offer.value==='all'||card.dataset.offer===offer.value)&&(area.value==='all'||card.dataset.area===area.value);card.hidden=!ok;if(ok)count++});empty.classList.toggle('show',count===0);document.getElementById('biens').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})();
+</script>
+</body></html>
