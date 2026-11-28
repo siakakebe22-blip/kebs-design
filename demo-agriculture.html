@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept de site pour exploitation agricole et entreprise agroalimentaire : productions, filières, services et demandes de partenariat.">
+<meta name="theme-color" content="#20392b"><title>TERROIR — Agriculture & agroalimentaire | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-agriculture.html">
+<style>
+.terroir{--t-forest:#20392b;--t-leaf:#718b4e;--t-gold:#d6a84f;--t-paper:#f4f1e7;--t-ink:#243329;--t-muted:#6f776b;background:var(--t-paper);color:var(--t-ink);font-family:Arial,sans-serif}
+.terroir .header{background:#20392b;color:white;border:0}.terroir .site-nav a{color:#f5f2e9}.terroir .site-nav .navbtn{background:#d6a84f;color:#20392b!important;border-color:#d6a84f}
+.t-top{padding:12px 7%;display:flex;justify-content:space-between;gap:12px;background:#e7e4d6;color:#40553c;font-size:9px;letter-spacing:2px;font-weight:900;text-transform:uppercase}
+.t-hero{background:#20392b;color:white;padding:75px 8%;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;overflow:hidden}
+.t-kicker{font-size:9px;letter-spacing:3px;font-weight:900;text-transform:uppercase;color:#d6a84f}
+.t-hero h1{font-size:clamp(50px,6.5vw,86px);line-height:.96;letter-spacing:-4px;margin:22px 0;font-weight:800}
+.t-hero h1 span{color:#d6a84f}
+.t-hero-copy>p:not(.t-kicker){font-size:13px;line-height:2;color:#d4ddcf;max-width:480px}
+.t-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.t-btn{display:inline-block;background:#d6a84f;color:#20392b;padding:15px 19px;font-size:9px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
+.t-btn.alt{background:transparent;color:#fff;border:1px solid #81927b}
+.t-hero-photo{position:relative;min-height:440px}.t-hero-photo img{width:100%;height:440px;object-fit:cover;display:block}
+.t-photo-label{position:absolute;bottom:18px;left:-18px;background:#f4f1e7;color:#20392b;padding:17px 20px;font-size:9px;letter-spacing:1.4px;font-weight:900;text-transform:uppercase}
+.t-values{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d9d6c8}
+.t-value{background:#fffdf7;padding:25px 17px;text-align:center}.t-value b{display:block;color:#718b4e;font-size:12px;margin-bottom:7px}.t-value span{font-size:10px;color:#6f776b}
+.t-intro{padding:85px 8%;display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;align-items:start}
+.t-intro h2,.t-section h2,.t-feature h2,.t-contact h2{font-size:clamp(36px,4.5vw,60px);line-height:1.04;letter-spacing:-2px;margin:16px 0;color:#20392b}
+.t-intro p{font-size:13px;line-height:2;color:#6f776b}
+.t-section{padding:85px 8%;background:#e9e6d9}
+.t-heading{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:32px}
+.t-heading>p{max-width:390px;font-size:12px;line-height:1.9;color:#6f776b}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.t-card{background:#fffdf7;overflow:hidden}
+.t-card img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .4s}
+.t-card:hover img{transform:scale(1.04)}
+.t-card-copy{padding:23px}
+.t-card small{font-size:8px;letter-spacing:1.7px;font-weight:900;color:#718b4e;text-transform:uppercase}
+.t-card h3{font-size:21px;color:#20392b;margin:12px 0 8px}
+.t-card p{font-size:11px;line-height:1.9;color:#6f776b}
+.t-feature{display:grid;grid-template-columns:1fr 1fr;background:#20392b;color:white}
+.t-feature img{width:100%;height:100%;min-height:470px;object-fit:cover}
+.t-feature-copy{padding:75px 10%;display:flex;flex-direction:column;justify-content:center}
+.t-feature h2{color:white}.t-feature-copy>p{font-size:13px;line-height:2;color:#d4ddcf}
+.t-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.t-list span{border-top:1px solid #65775e;padding:13px 0;font-size:11px;color:#f2eedf}
+.t-season{padding:85px 8%}
+.t-season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.t-season-item{padding:22px;background:#fffdf7;border-top:3px solid #718b4e}
+.t-season-item b{font-size:11px;color:#718b4e;letter-spacing:1px}
+.t-season-item h3{font-size:17px;margin:12px 0 7px;color:#20392b}
+.t-season-item p{font-size:10px;line-height:1.8;color:#6f776b}
+.t-contact{padding:80px 8%;background:#d6a84f;display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center}
+.t-contact h2{color:#20392b}.t-contact p{font-size:13px;line-height:1.9;color:#4d523c}
+.t-contact .t-btn{background:#20392b;color:white}
+.t-note{padding:22px;background:#ead19c;color:#4d523c;font-size:11px;line-height:1.9}
+.t-disclaimer{padding:18px 8%;text-align:center;background:#e7e4d6;color:#6f776b;font-size:10px;line-height:1.8}
+.terroir .footer{background:#20392b;color:#f4f1e7}
+@media(max-width:850px){.t-hero{grid-template-columns:1fr}.t-intro{grid-template-columns:1fr;gap:15px}.t-feature{grid-template-columns:1fr}.t-feature img{min-height:300px;height:320px}.t-contact{grid-template-columns:1fr}.t-heading{display:block}.t-heading>p{margin-top:12px}}
+@media(max-width:560px){.t-top{font-size:8px;letter-spacing:1px}.t-hero{padding:58px 7%}.t-hero h1{font-size:54px;letter-spacing:-2px}.t-hero-photo,.t-hero-photo img{height:280px;min-height:280px}.t-values{grid-template-columns:1fr 1fr}.t-intro,.t-section,.t-season,.t-contact{padding:65px 7%}.t-grid{grid-template-columns:1fr}.t-card img{height:240px}.t-season-grid{grid-template-columns:1fr 1fr}.t-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.t-card img{transition:none}}
+</style></head>
+<body class="terroir">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="t-top"><span>TERROIR · AGRICULTURE & FILIÈRES</span><span>Produire · Transformer · Valoriser</span></div>
+<main>
+<section class="t-hero"><div class="t-hero-copy"><p class="t-kicker">De la terre à votre table</p><h1>La richesse<br>de nos <span>terres.</span></h1><p>Une vitrine digitale pour présenter une exploitation agricole, ses cultures, ses produits transformés, ses pratiques et ses opportunités de partenariat.</p><div class="t-actions"><a class="t-btn" href="#productions">Découvrir nos filières ↗</a><a class="t-btn alt" href="contact.html?projet=site-agriculture">Créer mon site</a></div></div><div class="t-hero-photo"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85" alt="Paysage de champs agricoles verdoyants" fetchpriority="high"><span class="t-photo-label">Cultiver l'avenir, ensemble.</span></div></section>
+<section class="t-values"><div class="t-value"><b>01 / TERROIR</b><span>Origine et savoir-faire</span></div><div class="t-value"><b>02 / FILIÈRES</b><span>Productions valorisées</span></div><div class="t-value"><b>03 / PARTENAIRES</b><span>Coopération et débouchés</span></div><div class="t-value"><b>04 / CONTACT</b><span>Demandes professionnelles</span></div></section>
+<section class="t-intro"><div><p class="t-kicker">Notre vision</p><h2>Rendre visible le travail de la terre.</h2></div><div><p>Un site agricole doit permettre aux acheteurs, distributeurs, partenaires et visiteurs de comprendre rapidement ce que vous produisez, où vous intervenez et comment vous joindre.</p><p>Cette maquette présente une structure adaptable aux exploitations, coopératives, pépinières, producteurs et entreprises de transformation agroalimentaire.</p></div></section>
+<section class="t-section" id="productions"><div class="t-heading"><div><p class="t-kicker">Nos filières</p><h2>Des productions à raconter.</h2></div><p>Des pages et visuels dédiés à chaque activité pour présenter les produits, les formats disponibles et les modalités de commande.</p></div><div class="t-grid">
+<article class="t-card"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=900&q=85" alt="Riz récolté présenté dans un bol" loading="lazy"><div class="t-card-copy"><small>PRODUCTION VÉGÉTALE</small><h3>Céréales & grains</h3><p>Riz, maïs et autres céréales : origine, conditionnement, volumes disponibles et demandes d'approvisionnement.</p></div></article>
+<article class="t-card"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85" alt="Légumes frais variés" loading="lazy"><div class="t-card-copy"><small>PRODUCTION MARAÎCHÈRE</small><h3>Fruits & légumes</h3><p>Présenter les récoltes de saison, les variétés, les formats et les possibilités de distribution.</p></div></article>
+<article class="t-card"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=85" alt="Produits alimentaires transformés et conditionnés" loading="lazy"><div class="t-card-copy"><small>TRANSFORMATION</small><h3>Produits transformés</h3><p>Farines, jus, huiles ou produits séchés : expliquer les étapes, le conditionnement et les usages.</p></div></article>
+</div></section>
+<section class="t-feature"><img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a6f2f?auto=format&fit=crop&w=1200&q=85" alt="Agriculteur travaillant dans une parcelle cultivée" loading="lazy"><div class="t-feature-copy"><p class="t-kicker">Une filière bien présentée</p><h2>Montrez vos méthodes et vos engagements.</h2><p>Valorisez vos équipements, vos équipes, vos étapes de production, vos certifications réelles et vos pratiques agricoles sans promesses non vérifiées.</p><div class="t-list"><span>Présentation de l'exploitation</span><span>Galerie des cultures</span><span>Processus de transformation</span><span>Fiches produits et formats</span><span>Partenariats et distribution</span><span>Contact professionnel</span></div></div></section>
+<section class="t-season"><p class="t-kicker">Organisation des contenus</p><h2>Une communication au rythme des saisons.</h2><div class="t-season-grid"><article class="t-season-item"><b>01 / AVANT SAISON</b><h3>Préparer</h3><p>Présenter les activités, les parcelles, les intrants et les objectifs de campagne.</p></article><article class="t-season-item"><b>02 / CULTURE</b><h3>Faire découvrir</h3><p>Partager des actualités, des photos de terrain et les étapes de production.</p></article><article class="t-season-item"><b>03 / RÉCOLTE</b><h3>Valoriser</h3><p>Afficher les récoltes, les produits disponibles et les formats de vente.</p></article><article class="t-season-item"><b>04 / DISTRIBUTION</b><h3>Développer</h3><p>Faciliter les demandes de prix, de volumes et de partenariats commerciaux.</p></article></div></section>
+<section class="t-contact"><div><p class="t-kicker">Votre activité mérite une vitrine claire</p><h2>Faites connaître votre production.</h2><p>Nous pouvons adapter cette maquette à votre exploitation, votre coopérative ou votre unité de transformation, avec vos vraies photos, vos filières et vos coordonnées.</p><a class="t-btn" href="https://wa.me/224624460422?text=Bonjour%20KEB'S%20Design%2C%20je%20souhaite%20un%20site%20pour%20mon%20activit%C3%A9%20agricole." target="_blank" rel="noopener noreferrer">Parler de mon projet ↗</a></div><div class="t-note"><b>Informations à intégrer :</b><br>Localisation, cultures et produits réels, périodes de disponibilité, capacités annoncées, formats, conditions de vente, livraison et contacts.</div></section>
+<p class="t-disclaimer">TERROIR est une maquette fictive de présentation. Les activités et exemples sont illustratifs ; les informations agricoles, volumes, labels et engagements devront être vérifiés et fournis par le client.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+</body></html>
