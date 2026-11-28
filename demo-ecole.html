@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept de site pour école et établissement scolaire : pédagogie, niveaux, vie scolaire, équipe, inscriptions et contact des familles.">
+<meta name="theme-color" content="#173b68"><title>ÉCOLE HORIZON — Établissement scolaire | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-ecole.html">
+<style>
+.school{--s-blue:#173b68;--s-royal:#285c9b;--s-sky:#dcebf3;--s-coral:#f07861;--s-yellow:#f2c96b;--s-paper:#fbfaf5;--s-ink:#20364c;background:var(--s-paper);color:var(--s-ink);font-family:Arial,sans-serif}
+.school .header{background:#173b68;color:#fff;border:0}.school .site-nav a{color:#fff}.school .site-nav .navbtn{background:var(--s-yellow);color:#173b68!important;border-color:var(--s-yellow)}
+.s-ribbon{padding:11px 7%;background:#f2c96b;color:#173b68;display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.s-hero{display:grid;grid-template-columns:1fr 1fr;background:#173b68;color:white;min-height:620px}
+.s-hero-copy{padding:75px 8vw 75px 10vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.s-kicker{font-size:9px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#f2c96b}
+.s-hero h1{font:700 clamp(50px,6.5vw,84px)/.98 Georgia,serif;letter-spacing:-2px;margin:22px 0}
+.s-hero h1 em{color:#f2c96b;font-weight:400}
+.s-hero-copy>p:not(.s-kicker){max-width:470px;color:#d5e1ee;font-size:13px;line-height:2}
+.s-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.s-btn{display:inline-block;background:#f2c96b;color:#173b68;padding:15px 19px;font-size:9px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
+.s-btn.outline{background:transparent;color:#fff;border:1px solid #9bb2c9}
+.s-hero-image{position:relative;min-height:530px;overflow:hidden}
+.s-hero-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;animation:schoolReveal 1s ease both}
+.s-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#173b6822,transparent),linear-gradient(0deg,#173b6866,transparent 55%)}
+.s-photo-note{position:absolute;z-index:2;bottom:25px;left:25px;padding:14px 17px;background:#fbfaf5;color:#173b68;font-size:10px;font-weight:900;letter-spacing:1px}
+.s-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#b9cbd6}
+.s-pillar{background:#e8f0f3;padding:27px 8%;text-align:center}
+.s-pillar b{display:block;font:400 27px Georgia,serif;color:#285c9b;margin-bottom:7px}
+.s-pillar span{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.s-intro{padding:95px 9%;display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:start}
+.s-intro h2,.s-section h2,.s-life h2,.s-admission h2,.s-contact h2{font:400 clamp(38px,4.6vw,62px)/1.05 Georgia,serif;color:#173b68;margin:15px 0}
+.s-intro-copy p{font-size:13px;line-height:2;color:#687987;margin:0 0 15px}
+.s-levels{padding:85px 8%;background:#e8f0f3}
+.s-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}
+.s-heading>p{max-width:370px;color:#687987;font-size:12px;line-height:1.9}
+.s-level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s-level{background:#fff;padding:27px 25px;min-height:230px;border-top:4px solid #f07861}
+.s-level:nth-child(2){border-color:#f2c96b}.s-level:nth-child(3){border-color:#285c9b}
+.s-level small{font-size:9px;letter-spacing:2px;color:#688198;font-weight:900}
+.s-level h3{font:400 27px Georgia,serif;color:#173b68;margin:17px 0 10px}
+.s-level p{font-size:12px;line-height:1.9;color:#6a7a86}
+.s-level ul{padding-left:18px;font-size:11px;line-height:2;color:#60727e}
+.s-learning{display:grid;grid-template-columns:1fr 1fr;background:#f07861;color:white}
+.s-learning img{width:100%;height:100%;min-height:470px;object-fit:cover}
+.s-learning-copy{padding:75px 10%;display:flex;flex-direction:column;justify-content:center}
+.s-learning-copy h2{font:400 clamp(37px,4.5vw,57px)/1.06 Georgia,serif;color:white;margin:15px 0}
+.s-learning-copy p{font-size:13px;line-height:2;color:#fff0e9}
+.s-feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.s-feature-list span{border-top:1px solid #f8b6a5;padding-top:13px;font-size:11px}
+.s-values{padding:90px 8%}
+.s-value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:38px}
+.s-value{padding:20px 17px;border-left:2px solid #f2c96b;background:#f2f3ed}
+.s-value b{font:400 30px Georgia,serif;color:#285c9b}
+.s-value h3{font:400 20px Georgia,serif;margin:12px 0 8px;color:#173b68}
+.s-value p{font-size:11px;line-height:1.9;color:#687987}
+.s-life{padding:85px 8%;background:#173b68;color:white}
+.s-life .s-heading h2{color:white}.s-life .s-heading>p{color:#d4e0e8}
+.s-gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:220px 220px;gap:12px}
+.s-gallery figure{margin:0;overflow:hidden}.s-gallery figure:first-child{grid-row:span 2}
+.s-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.s-gallery figure:hover img{transform:scale(1.05)}
+.s-admission{padding:90px 9%;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;background:#e8f0f3}
+.s-admission p{font-size:13px;line-height:2;color:#657887}
+.s-steps{display:grid;gap:11px}
+.s-step{display:flex;gap:15px;padding:16px;background:#fff;align-items:center}
+.s-step b{font:400 26px Georgia,serif;color:#f07861}
+.s-step span{font-size:11px;line-height:1.7;color:#516775}
+.s-contact{padding:85px 9%;background:#f2c96b;display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}
+.s-contact h2{margin:14px 0}.s-contact p{font-size:13px;line-height:1.9;color:#4c5b61}
+.s-contact .s-btn{background:#173b68;color:white}
+.s-contact-note{padding:23px;background:#fff8e7;color:#5b6870;font-size:12px;line-height:1.9}
+.s-disclaimer{padding:18px 8%;text-align:center;background:#e8f0f3;color:#667781;font-size:10px;line-height:1.8}
+.school .footer{background:#122e52;color:#eaf1f6}
+@keyframes schoolReveal{from{opacity:.6;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+@media(max-width:850px){.s-hero{grid-template-columns:1fr}.s-hero-copy{padding:65px 8%}.s-hero-image{min-height:390px}.s-intro{grid-template-columns:1fr;gap:20px}.s-level-grid{grid-template-columns:1fr 1fr}.s-learning{grid-template-columns:1fr}.s-learning img{min-height:340px;max-height:400px}.s-value-grid{grid-template-columns:1fr 1fr}.s-admission{grid-template-columns:1fr;gap:25px}.s-contact{grid-template-columns:1fr;gap:20px}}
+@media(max-width:520px){.s-ribbon{font-size:8px;letter-spacing:1px}.s-hero h1{font-size:54px}.s-hero-copy{padding:60px 7%}.s-hero-image{min-height:300px}.s-pillars{grid-template-columns:1fr}.s-pillar{padding:18px}.s-intro,.s-levels,.s-values,.s-life{padding:70px 7%}.s-level-grid,.s-value-grid{grid-template-columns:1fr}.s-heading{display:block}.s-heading>p{margin-top:12px}.s-gallery{grid-template-columns:1fr 1fr;grid-template-rows:210px 150px}.s-gallery figure:first-child{grid-column:span 2;grid-row:auto}.s-admission,.s-contact{padding:70px 7%}.s-feature-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.s-hero-image img,.s-gallery img{animation:none;transition:none}}
+</style></head>
+<body class="school">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="s-ribbon"><span>ÉCOLE HORIZON · APPRENDRE ENSEMBLE</span><span>Curiosité · Respect · Réussite</span></div>
+<main>
+<section class="s-hero"><div class="s-hero-copy"><p class="s-kicker">Bienvenue dans notre établissement</p><h1>Grandir.<br>Apprendre.<br><em>Réussir.</em></h1><p>Un environnement d'apprentissage stimulant où chaque élève est encouragé à développer ses connaissances, sa curiosité et sa confiance.</p><div class="s-actions"><a class="s-btn" href="#niveaux">Découvrir nos niveaux ↗</a><a class="s-btn outline" href="#inscriptions">Informations d'inscription</a></div></div><div class="s-hero-image"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1500&q=85" alt="Élèves réunis dans une salle de classe lumineuse" fetchpriority="high"><span class="s-photo-note">Chaque talent mérite de s'épanouir.</span></div></section>
+<section class="s-pillars"><div class="s-pillar"><b>01</b><span>Un cadre accueillant</span></div><div class="s-pillar"><b>02</b><span>Un accompagnement attentif</span></div><div class="s-pillar"><b>03</b><span>Une ambition partagée</span></div></section>
+<section class="s-intro"><div><p class="s-kicker">Notre établissement</p><h2>Une école où l'avenir prend forme.</h2></div><div class="s-intro-copy"><p>Présentez l'histoire de votre établissement, son projet éducatif, ses valeurs et son environnement. Les familles doivent pouvoir comprendre en quelques instants ce qui caractérise votre école.</p><p>Ajoutez ici les informations vérifiées sur votre équipe, vos installations, votre calendrier et vos modalités d'accueil. Cette maquette est conçue pour être personnalisée selon la réalité de chaque établissement.</p></div></section>
+<section class="s-levels s-section" id="niveaux"><div class="s-heading"><div><p class="s-kicker">Parcours scolaire</p><h2>Un accompagnement à chaque étape.</h2></div><p>Présentez les niveaux réellement proposés, les classes ouvertes et les programmes officiels applicables à votre établissement.</p></div><div class="s-level-grid">
+<article class="s-level"><small>01 / PREMIERS APPRENTISSAGES</small><h3>Maternelle</h3><p>Éveiller la curiosité et apprendre à vivre ensemble dans un cadre rassurant.</p><ul><li>Éveil et langage</li><li>Motricité et créativité</li><li>Socialisation</li></ul></article>
+<article class="s-level"><small>02 / FONDATIONS</small><h3>Primaire</h3><p>Construire les bases essentielles et développer l'autonomie des élèves.</p><ul><li>Lecture et expression</li><li>Mathématiques et sciences</li><li>Découverte du monde</li></ul></article>
+<article class="s-level"><small>03 / APPROFONDISSEMENT</small><h3>Secondaire</h3><p>Approfondir les connaissances et accompagner l'orientation scolaire.</p><ul><li>Disciplines fondamentales</li><li>Travail personnel</li><li>Préparation aux examens</li></ul></article>
+</div></section>
+<section class="s-learning"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85" alt="Enseignante accompagnant des élèves pendant un cours" loading="lazy"><div class="s-learning-copy"><p class="s-kicker">Notre approche pédagogique</p><h2>Apprendre avec confiance et curiosité.</h2><p>Expliquez votre démarche éducative, les méthodes d'enseignement, les activités proposées et la manière dont les familles sont informées du parcours scolaire de leurs enfants.</p><div class="s-feature-list"><span>✓ Suivi pédagogique</span><span>✓ Activités éducatives</span><span>✓ Dialogue avec les familles</span><span>✓ Développement personnel</span></div></div></section>
+<section class="s-values"><p class="s-kicker">La vie à l'école</p><h2>Bien plus que des cours.</h2><div class="s-value-grid">
+<article class="s-value"><b>01</b><h3>Culture & lecture</h3><p>Encourager la lecture, l'expression et la découverte culturelle.</p></article>
+<article class="s-value"><b>02</b><h3>Sport & mouvement</h3><p>Valoriser l'activité physique, l'esprit d'équipe et le fair-play.</p></article>
+<article class="s-value"><b>03</b><h3>Sciences & créativité</h3><p>Développer l'observation, l'expérimentation et l'imagination.</p></article>
+<article class="s-value"><b>04</b><h3>Citoyenneté</h3><p>Faire vivre le respect, la responsabilité et l'entraide au quotidien.</p></article>
+</div></section>
+<section class="s-life"><div class="s-heading"><div><p class="s-kicker">Galerie de la vie scolaire</p><h2>Découvrez notre univers.</h2></div><p>Les photographies de votre établissement peuvent montrer les espaces, les activités et les temps forts, avec les autorisations nécessaires.</p></div><div class="s-gallery">
+<figure><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1300&q=85" alt="Classe avec élèves et enseignante" loading="lazy"></figure>
+<figure><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=900&q=85" alt="Élèves étudiant ensemble à une table" loading="lazy"></figure>
+<figure><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Activité sportive collective d'élèves" loading="lazy"></figure>
+<figure><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" alt="Salle de classe lumineuse" loading="lazy"></figure>
+</div></section>
+<section class="s-admission" id="inscriptions"><div><p class="s-kicker">Admissions & inscriptions</p><h2>Préparez sereinement la rentrée.</h2><p>Présentez les périodes d'inscription, les pièces à fournir, les conditions d'admission, les frais officiels et les contacts administratifs. Les informations définitives sont fournies par l'établissement.</p><a class="s-btn" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20les%20inscriptions." target="_blank" rel="noopener noreferrer">Demander des informations ↗</a></div><div class="s-steps">
+<div class="s-step"><b>01</b><span>Prendre contact avec le secrétariat de l'établissement.</span></div>
+<div class="s-step"><b>02</b><span>Consulter les conditions et le dossier d'inscription.</span></div>
+<div class="s-step"><b>03</b><span>Déposer le dossier selon les modalités communiquées.</span></div>
+<div class="s-step"><b>04</b><span>Recevoir la confirmation officielle de l'établissement.</span></div>
+</div></section>
+<section class="s-contact"><div><p class="s-kicker">Restons en contact</p><h2>Une question sur notre école ?</h2><p>Retrouvez les coordonnées officielles, l'adresse, les horaires du secrétariat et les moyens de contacter l'établissement. Le site peut également présenter les actualités et les annonces importantes aux familles.</p><a class="s-btn" href="contact.html?projet=site-ecole">Créer le site de mon école ↗</a></div><div class="s-contact-note"><b>ÉCOLE HORIZON · Exemple de présentation</b><br>Adresse, téléphone, horaires, calendrier scolaire et noms des responsables seront remplacés par les informations exactes de votre établissement.</div></section>
+<p class="s-disclaimer">ÉCOLE HORIZON est un établissement fictif créé pour cette démonstration. Les niveaux, activités et contenus sont des exemples à adapter. Les photographies sont illustratives. Les photos d'élèves d'un vrai établissement ne doivent être publiées qu'avec les autorisations appropriées. Le formulaire de contact ne demande aucune donnée sensible concernant les enfants.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+</body></html>
