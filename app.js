@@ -1,10 +1,127 @@
-const contactForm=document.getElementById("contactForm");
-if(contactForm){contactForm.addEventListener("submit",event=>{event.preventDefault();const nom=document.getElementById("nom").value.trim();const projet=document.getElementById("projet").value.trim();const message=document.getElementById("message").value.trim();if(!nom||!projet||!message){alert("Merci de remplir tous les champs.");return;}const texte="Bonjour KEB'S Design !\n\nNom : "+nom+"\nMon projet : "+projet+"\nDescription : "+message+"\n\nJe souhaite obtenir des informations sur vos services.";window.open("https://wa.me/224624460422?text="+encodeURIComponent(texte),"_blank","noopener,noreferrer");});}
+// Formulaire : préparation d'un message WhatsApp (aucune donnée n'est enregistrée sur le site).
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nom = document.getElementById("nom")?.value.trim() || "";
+    const projet = document.getElementById("projet")?.value.trim() || "";
+    const message = document.getElementById("message")?.value.trim() || "";
+
+    if (!nom || !projet || !message) {
+      contactForm.reportValidity();
+      return;
+    }
+
+    const texte = [
+      "Bonjour KEB'S Design !",
+      "",
+      "Nom : " + nom,
+      "Mon projet : " + projet,
+      "Description : " + message,
+      "",
+      "Je souhaite obtenir des informations sur vos services."
+    ].join("\n");
+
+    const whatsappUrl = "https://wa.me/224624460422?text=" + encodeURIComponent(texte);
+    // Navigation directe : évite le blocage des fenêtres surgissantes sur mobile.
+    window.location.assign(whatsappUrl);
+  });
+}
+
 document.documentElement.classList.add("js-enabled");
-const revealItems=document.querySelectorAll(".services .grid article,.about > *, .contact > *, .agency-gallery > *");revealItems.forEach(item=>item.classList.add("reveal"));
-if("IntersectionObserver" in window){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item));}else{revealItems.forEach(item=>item.classList.add("is-visible"));}
-const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".site-nav");if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");});nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("is-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Ouvrir le menu");}));}
 
-const backTop=document.createElement("button");backTop.className="back-top";backTop.type="button";backTop.setAttribute("aria-label","Retour en haut");backTop.textContent="↑";document.body.appendChild(backTop);window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>500),{passive:true});backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));const wa=document.createElement("a");wa.className="floating-whatsapp";wa.href="https://wa.me/224624460422";wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent="WhatsApp ↗";wa.setAttribute("aria-label","Contacter KEB'S Design sur WhatsApp");document.body.appendChild(wa);document.querySelectorAll(".site-nav a").forEach(link=>{if(link.getAttribute("href")===location.pathname.split("/").pop())link.setAttribute("aria-current","page");});
+// Animations d'apparition, avec solution de repli si IntersectionObserver n'est pas disponible.
+const revealItems = document.querySelectorAll(".services .grid article,.about > *, .contact > *, .agency-gallery > *");
+revealItems.forEach((item) => item.classList.add("reveal"));
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+}
 
-document.querySelectorAll(".portfolio-filters").forEach(group=>{const buttons=group.querySelectorAll("[data-filter]");const cards=document.querySelectorAll(".portfolio-card[data-category]");buttons.forEach(button=>button.addEventListener("click",()=>{buttons.forEach(b=>b.classList.toggle("active",b===button));const filter=button.dataset.filter;cards.forEach(card=>{card.hidden=filter!=="all"&&card.dataset.category!==filter;});}));});
+// Menu mobile : ouverture, fermeture au clic sur un lien et touche Échap.
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".site-nav");
+if (toggle && nav) {
+  const closeMenu = () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Ouvrir le menu");
+  };
+
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  });
+
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+}
+
+// Bouton retour en haut et accès WhatsApp.
+const backTop = document.createElement("button");
+backTop.className = "back-top";
+backTop.type = "button";
+backTop.setAttribute("aria-label", "Retour en haut");
+backTop.textContent = "↑";
+document.body.appendChild(backTop);
+
+const updateBackTop = () => backTop.classList.toggle("visible", window.scrollY > 500);
+window.addEventListener("scroll", updateBackTop, { passive: true });
+updateBackTop();
+backTop.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+const wa = document.createElement("a");
+wa.className = "floating-whatsapp";
+wa.href = "https://wa.me/224624460422";
+wa.target = "_blank";
+wa.rel = "noopener noreferrer";
+wa.textContent = "WhatsApp ↗";
+wa.setAttribute("aria-label", "Contacter KEB'S Design sur WhatsApp");
+document.body.appendChild(wa);
+
+// Marque la page courante dans la navigation, y compris la racine du site.
+const currentPath = window.location.pathname.endsWith("/")
+  ? "index.html"
+  : window.location.pathname.split("/").pop();
+document.querySelectorAll(".site-nav a").forEach((link) => {
+  const linkPath = new URL(link.href, window.location.href).pathname.split("/").pop() || "index.html";
+  if (linkPath === currentPath) link.setAttribute("aria-current", "page");
+});
+
+// Filtres du portfolio : chaque groupe contrôle uniquement les cartes de sa page.
+document.querySelectorAll(".portfolio-filters").forEach((group) => {
+  const buttons = group.querySelectorAll("[data-filter]");
+  const cards = document.querySelectorAll(".portfolio-card[data-category]");
+  buttons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.classList.contains("active")));
+    button.addEventListener("click", () => {
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      const filter = button.dataset.filter;
+      cards.forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
+      });
+    });
+  });
+});
