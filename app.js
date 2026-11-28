@@ -17,7 +17,9 @@ const projectLabels = {
   "site-spa-bien-etre": "Site web pour spa ou bien-être",
   "site-bijouterie-accessoires": "Site web pour bijouterie ou accessoires",
   "site-tourisme-transport": "Site web pour tourisme ou transport",
-  "site-sante": "Site web pour cabinet, clinique ou pharmacie"
+  "site-sante": "Site web pour cabinet, clinique ou pharmacie",
+  "site-agriculture": "Site web pour agriculture ou agroalimentaire",
+  "site-electronique": "Site web pour boutique de téléphones et high-tech"
 };
 const requestedProject = new URLSearchParams(window.location.search).get("projet");
 if (projectField && requestedProject && projectLabels[requestedProject]) {
