@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept de site spa et bien-être : soins, massages, rituels, galerie, équipe et demandes de réservation.">
+<meta name="theme-color" content="#263d35"><title>OASIS — Spa, massage & bien-être | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-spa.html">
+<style>
+.spa-page{--pine:#263d35;--sage:#9aa98e;--mist:#e8ebe1;--sand:#d8c7a8;--cream:#f7f5ee;--ink:#29362f;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+.spa-page .header{background:#1c302a;color:#fff;border:0}.spa-page .site-nav a{color:#f4f0e6}.spa-page .site-nav .navbtn{background:var(--sage);color:#1c302a!important;border-color:var(--sage)}
+.spa-top{background:var(--mist);padding:10px 7%;display:flex;justify-content:space-between;gap:12px;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--pine)}
+.spa-hero{min-height:680px;position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--pine);color:white;overflow:hidden}
+.spa-hero-copy{padding:95px 7vw 90px 10vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.spa-kicker{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#c8d2b9;font-weight:800}
+.spa-hero h1{font-family:Georgia,serif;font-size:clamp(55px,6.5vw,88px);font-weight:400;line-height:.98;letter-spacing:-3px;margin:25px 0}
+.spa-hero h1 em{color:#c9d4b9;font-weight:400}
+.spa-hero-copy>p:not(.spa-kicker){font-size:13px;line-height:2;color:#dce4da;max-width:440px}
+.spa-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.spa-btn{display:inline-block;padding:16px 21px;background:var(--sand);color:#24372f;font-size:9px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+.spa-btn.ghost{background:transparent;border:1px solid #82958a;color:#fff}
+.spa-hero-image{position:relative;min-height:600px}
+.spa-hero-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;animation:spaFade 1.2s ease both}
+.spa-hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--pine) 0%,transparent 40%),linear-gradient(0deg,#182b2577,transparent 60%)}
+.spa-image-caption{position:absolute;z-index:2;bottom:30px;right:30px;color:white;font-family:Georgia,serif;font-size:20px;font-style:italic}
+.spa-mantra{padding:105px 10%;text-align:center;background:var(--cream)}
+.spa-mantra .spa-kicker{color:#71856f}
+.spa-mantra h2{font-family:Georgia,serif;font-size:clamp(38px,5vw,65px);line-height:1.1;font-weight:400;color:var(--pine);max-width:850px;margin:22px auto}
+.spa-mantra p:last-child{max-width:650px;margin:0 auto;color:#69746b;font-size:13px;line-height:2}
+.spa-rituals{padding:90px 8%;background:var(--mist)}
+.spa-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.spa-heading h2{font-family:Georgia,serif;font-size:clamp(38px,4.5vw,58px);font-weight:400;line-height:1.05;color:var(--pine);margin:12px 0}
+.spa-heading>p{max-width:350px;color:#68766b;font-size:12px;line-height:1.9}
+.spa-ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.spa-ritual{background:var(--cream);padding-bottom:25px}
+.spa-ritual img{width:100%;height:255px;object-fit:cover;display:block;transition:transform .7s}
+.spa-ritual-photo{overflow:hidden}
+.spa-ritual:hover img{transform:scale(1.05)}
+.spa-ritual div:last-child{padding:22px 23px 0}
+.spa-ritual small{font-size:9px;color:#74866f;font-weight:900;letter-spacing:2px}
+.spa-ritual h3{font-family:Georgia,serif;font-size:25px;font-weight:400;color:var(--pine);margin:11px 0}
+.spa-ritual p{font-size:12px;line-height:1.9;color:#68746c}
+.spa-ritual a{display:inline-block;margin-top:12px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--pine);border-bottom:1px solid var(--sand);padding-bottom:5px}
+.spa-experience{display:grid;grid-template-columns:1fr 1fr;background:#d8c7a8}
+.spa-experience-image{min-height:480px}
+.spa-experience-image img{width:100%;height:100%;object-fit:cover;display:block}
+.spa-experience-copy{padding:80px 10%;display:flex;flex-direction:column;justify-content:center}
+.spa-experience-copy h2{font-family:Georgia,serif;font-size:clamp(38px,4.5vw,58px);line-height:1.05;font-weight:400;color:var(--pine);margin:15px 0}
+.spa-experience-copy p{font-size:13px;line-height:2;color:#59665c}
+.spa-values{padding:90px 8%;background:var(--pine);color:white}
+.spa-values .spa-heading h2{color:#fff}.spa-values .spa-heading>p{color:#c7d3c8}.spa-values .spa-kicker{color:#c5d1b8}
+.spa-value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.spa-value{border-top:1px solid #788d7c;padding:20px 14px 10px 0}
+.spa-value b{font-family:Georgia,serif;color:#d5c4a4;font-size:28px;font-weight:400}
+.spa-value h3{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:12px 0}
+.spa-value p{font-size:11px;line-height:1.9;color:#d0dbd1}
+.spa-gallery{padding:95px 8%}
+.spa-gallery-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-template-rows:240px 240px;gap:12px}
+.spa-gallery-grid figure{margin:0;overflow:hidden;position:relative}
+.spa-gallery-grid figure:first-child{grid-row:span 2}
+.spa-gallery-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.spa-gallery-grid figure:hover img{transform:scale(1.06)}
+.spa-gallery-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 15px 14px;background:linear-gradient(transparent,#15251fbb);color:#fff;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.spa-booking{padding:85px 9%;background:#e5e8dc;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.spa-booking h2{font-family:Georgia,serif;font-size:clamp(38px,4.6vw,60px);line-height:1.04;font-weight:400;color:var(--pine);margin:15px 0}
+.spa-booking p{font-size:13px;line-height:1.9;color:#647066}
+.spa-booking-list{display:grid;gap:13px}
+.spa-booking-list div{padding:17px 18px;background:#f7f5ee;border-left:3px solid var(--sage);font-size:12px;color:#4e5e53}
+.spa-booking-list b{display:block;font-family:Georgia,serif;font-size:19px;font-weight:400;color:var(--pine);margin-bottom:4px}
+.spa-final{padding:85px 9%;background:#1c302a;color:#fff;text-align:center}
+.spa-final .spa-kicker{color:#c7d3b8}
+.spa-final h2{font-family:Georgia,serif;font-size:clamp(40px,5vw,65px);line-height:1.05;font-weight:400;max-width:850px;margin:18px auto}
+.spa-final p{font-size:13px;line-height:1.9;color:#d1ddd2;max-width:650px;margin:0 auto 25px}
+.spa-disclaimer{padding:18px 8%;background:#e9e8df;color:#68746c;text-align:center;font-size:10px;line-height:1.7}
+.spa-page .footer{background:#152720;color:#e7eee5}
+@keyframes spaFade{from{opacity:.5;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@media(max-width:820px){.spa-hero{grid-template-columns:1fr}.spa-hero-copy{padding:75px 7% 55px}.spa-hero-image{min-height:420px}.spa-rituals,.spa-gallery,.spa-values{padding:75px 7%}.spa-heading{display:block}.spa-heading>p{margin-top:15px}.spa-ritual-grid{grid-template-columns:1fr 1fr}.spa-experience{grid-template-columns:1fr}.spa-experience-image{min-height:340px}.spa-experience-copy{padding:65px 7%}.spa-value-grid{grid-template-columns:1fr 1fr}.spa-gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 190px}.spa-gallery-grid figure:first-child{grid-column:span 2;grid-row:auto}.spa-booking{grid-template-columns:1fr;padding:75px 7%;gap:25px}}
+@media(max-width:520px){.spa-top{font-size:8px;letter-spacing:1px}.spa-hero h1{font-size:57px}.spa-hero-image{min-height:310px}.spa-mantra{padding:75px 7%}.spa-ritual-grid,.spa-value-grid{grid-template-columns:1fr}.spa-ritual img{height:230px}.spa-gallery-grid{grid-template-columns:1fr;grid-template-rows:repeat(4,220px)}.spa-gallery-grid figure:first-child{grid-column:auto}.spa-image-caption{right:18px;bottom:18px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){.spa-hero-image img{animation:none}.spa-ritual img,.spa-gallery-grid img{transition:none}}
+</style>
+</head>
+<body class="spa-page">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="spa-top"><span>OASIS · SPA & BIEN-ÊTRE · CONAKRY</span><span>Respirer · Se ressourcer · Rayonner</span></div>
+<main>
+<section class="spa-hero"><div class="spa-hero-copy"><p class="spa-kicker">Un refuge pour le corps et l'esprit</p><h1>Retrouvez<br>l'art de <em>ralentir.</em></h1><p>Une expérience digitale apaisante pour les spas, instituts de massage et espaces de bien-être. Faites découvrir vos soins, vos rituels et votre univers dès la première visite.</p><div class="spa-actions"><a class="spa-btn" href="#rituels">Découvrir les rituels ↗</a><a class="spa-btn ghost" href="contact.html?projet=site-spa-bien-etre">Créer mon site</a></div></div><div class="spa-hero-image"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=85" alt="Espace spa lumineux avec bassin et ambiance naturelle" fetchpriority="high"><span class="spa-image-caption">Le temps de prendre soin de vous.</span></div></section>
+<section class="spa-mantra"><p class="spa-kicker">Bienvenue dans votre parenthèse</p><h2>Un lieu où le calme retrouve toute sa place.</h2><p>Votre site doit transmettre la sérénité de votre établissement : images immersives, descriptions de soins, informations pratiques, équipe et réservation simplifiée.</p></section>
+<section class="spa-rituals" id="rituels"><div class="spa-heading"><div><p class="spa-kicker">Les expériences OASIS</p><h2>Des rituels pensés pour vous.</h2></div><p>Présentez vos prestations avec des images, des explications claires et des informations utiles avant la prise de rendez-vous.</p></div><div class="spa-ritual-grid">
+<article class="spa-ritual"><div class="spa-ritual-photo"><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=85" alt="Soin de massage relaxant dans une cabine" loading="lazy"></div><div><small>01 / RELAXATION</small><h3>Massages & détente</h3><p>Massages relaxants, soins du dos et moments de lâcher-prise dans une atmosphère douce.</p><a href="contact.html?projet=site-spa-bien-etre">Découvrir ce rituel ↗</a></div></article>
+<article class="spa-ritual"><div class="spa-ritual-photo"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=85" alt="Soin du visage et rituel de beauté" loading="lazy"></div><div><small>02 / ÉCLAT</small><h3>Soins du visage</h3><p>Rituels de soin, nettoyage et hydratation adaptés aux besoins de chaque peau.</p><a href="contact.html?projet=site-spa-bien-etre">Découvrir ce rituel ↗</a></div></article>
+<article class="spa-ritual"><div class="spa-ritual-photo"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85" alt="Espace de spa et de détente" loading="lazy"></div><div><small>03 / ÉVASION</small><h3>Hammam & bien-être</h3><p>Une parenthèse de chaleur, de repos et de revitalisation dans un cadre soigné.</p><a href="contact.html?projet=site-spa-bien-etre">Découvrir ce rituel ↗</a></div></article>
+</div></section>
+<section class="spa-experience"><div class="spa-experience-image"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1400&q=85" alt="Cabine de massage décorée de matières naturelles" loading="lazy"></div><div class="spa-experience-copy"><p class="spa-kicker">L'attention dans chaque détail</p><h2>Une atmosphère qui invite à se reconnecter.</h2><p>Valorisez l'accueil, la propreté, le confort, les produits utilisés et le savoir-faire de votre équipe. Les visiteurs comprennent mieux votre approche et savent à quoi s'attendre.</p><a class="spa-btn" href="contact.html?projet=site-spa-bien-etre">Présenter mon établissement ↗</a></div></section>
+<section class="spa-values"><div class="spa-heading"><div><p class="spa-kicker">Votre promesse de sérénité</p><h2>Un accueil qui inspire confiance.</h2></div><p>Les informations essentielles rassurent : présentation de l'équipe, déroulement des soins, horaires, accès et contact.</p></div><div class="spa-value-grid">
+<article class="spa-value"><b>01</b><h3>Écoute attentive</h3><p>Comprendre les attentes et orienter vers le soin adapté.</p></article>
+<article class="spa-value"><b>02</b><h3>Cadre apaisant</h3><p>Montrer les espaces, l'ambiance et les équipements.</p></article>
+<article class="spa-value"><b>03</b><h3>Équipe qualifiée</h3><p>Présenter les praticiens et leurs domaines d'expertise.</p></article>
+<article class="spa-value"><b>04</b><h3>Infos transparentes</h3><p>Afficher les tarifs, durées, horaires et conditions.</p></article>
+</div></section>
+<section class="spa-gallery"><div class="spa-heading"><div><p class="spa-kicker">Galerie d'inspiration</p><h2>Entrez dans l'univers OASIS.</h2></div><p>Une galerie immersive pour faire découvrir les espaces, les soins et les petits détails qui font votre identité.</p></div><div class="spa-gallery-grid">
+<figure><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1300&q=85" alt="Espace de spa avec bassin et lumière naturelle" loading="lazy"><figcaption>Espaces de détente</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=85" alt="Massage dans une ambiance reposante" loading="lazy"><figcaption>Rituels de massage</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=85" alt="Cabine de soins décorée" loading="lazy"><figcaption>Cabines & confort</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85" alt="Soin esthétique du visage" loading="lazy"><figcaption>Beauté & bien-être</figcaption></figure>
+</div></section>
+<section class="spa-booking"><div><p class="spa-kicker">Préparer votre visite</p><h2>Votre prochaine pause commence ici.</h2><p>Donnez aux visiteurs les moyens de choisir un soin, consulter les informations pratiques et demander un rendez-vous simplement.</p><a class="spa-btn" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20me%20renseigner%20sur%20vos%20soins." target="_blank" rel="noopener noreferrer">Demander un rendez-vous ↗</a></div><div class="spa-booking-list"><div><b>Horaires & accès</b>Adresse, jours d'ouverture et itinéraire.</div><div><b>Soins & durées</b>Prestations, tarifs et durée indicative.</div><div><b>Contact direct</b>Téléphone, WhatsApp et formulaire de réservation.</div></div></section>
+<section class="spa-final"><p class="spa-kicker">Votre espace mérite une belle vitrine</p><h2>Faites ressentir votre univers avant même le premier rendez-vous.</h2><p>Adaptons cette maquette à votre véritable établissement, vos soins, votre équipe, vos photos et votre système de réservation.</p><a class="spa-btn" href="https://wa.me/224624460422?text=Bonjour%20KEB%27S%20Design%2C%20je%20souhaite%20un%20site%20web%20pour%20mon%20spa%20ou%20espace%20bien-%C3%AAtre." target="_blank" rel="noopener noreferrer">Parler de mon projet ↗</a></section>
+<p class="spa-disclaimer">Concept fictif de démonstration. OASIS, ses soins et ses prestations sont illustratifs. Les photographies sont des visuels d'inspiration et ne constituent pas des références de prestations réalisées par KEB’S Design.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+</body></html>
