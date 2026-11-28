@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept de boutique high-tech : smartphones, ordinateurs, accessoires, fiches techniques, comparaison et commande WhatsApp.">
+<meta name="theme-color" content="#111827"><title>PULSE — Téléphones & high-tech | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-electronique.html">
+<style>
+.pulse{--p-bg:#f4f5f7;--p-ink:#111827;--p-muted:#687385;--p-blue:#2857ff;--p-lime:#c7f36b;--p-dark:#101a2d;background:var(--p-bg);color:var(--p-ink);font-family:Arial,sans-serif}
+.pulse .header{background:#101a2d;color:white;border:0}.pulse .site-nav a{color:#f3f5f8}.pulse .site-nav .navbtn{background:var(--p-lime);color:#101a2d!important;border-color:var(--p-lime)}
+.p-top{display:flex;justify-content:space-between;gap:12px;padding:11px 7%;background:#dce3ef;color:#283b59;font-size:9px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.p-hero{background:#101a2d;color:#fff;padding:68px 8% 60px;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;overflow:hidden}
+.p-kicker{font-size:9px;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:#a9c2ff}
+.p-hero h1{font-size:clamp(52px,6.5vw,88px);line-height:.94;letter-spacing:-4px;margin:22px 0;font-weight:900}
+.p-hero h1 span{color:var(--p-lime)}
+.p-hero-copy>p:not(.p-kicker){font-size:13px;line-height:2;color:#c6d0e0;max-width:480px}
+.p-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.p-btn{display:inline-block;background:var(--p-lime);color:#101a2d;padding:15px 20px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.p-btn.alt{background:transparent;border:1px solid #8291aa;color:#fff}
+.p-hero-image{position:relative;min-height:430px}
+.p-hero-image img{width:100%;height:430px;object-fit:cover;display:block;border-radius:4px}
+.p-hero-tag{position:absolute;bottom:20px;left:-20px;background:#2857ff;color:white;padding:17px 20px;font-size:10px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
+.p-benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d9dee7}
+.p-benefit{background:#fff;padding:24px 15px;text-align:center}
+.p-benefit b{display:block;font-size:12px;color:#2857ff;margin-bottom:7px}
+.p-benefit span{font-size:10px;color:#647184}
+.p-intro{padding:80px 8%;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.p-intro h2,.p-products h2,.p-compare h2,.p-services h2,.p-contact h2{font-size:clamp(36px,4.6vw,60px);line-height:1.03;letter-spacing:-2px;margin:14px 0;color:#111827}
+.p-intro>p{max-width:420px;font-size:12px;line-height:1.9;color:#687385}
+.p-products{padding:70px 8%;background:#e8ebf1}
+.p-product-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.p-product-head>p{font-size:11px;color:#687385;line-height:1.8;max-width:350px}
+.p-controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.p-filter{border:1px solid #c4ccd8;background:#fff;color:#34445b;padding:11px 14px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;cursor:pointer}
+.p-filter[aria-pressed="true"]{background:#2857ff;color:#fff;border-color:#2857ff}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p-card{background:#fff;position:relative;display:flex;flex-direction:column;min-width:0}
+.p-card[hidden]{display:none}
+.p-card-photo{height:220px;background:#edf0f5;padding:18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.p-card-photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s}
+.p-card:hover .p-card-photo img{transform:scale(1.04)}
+.p-card-copy{padding:19px;display:flex;flex-direction:column;flex:1}
+.p-card small{font-size:8px;letter-spacing:1.5px;font-weight:900;color:#2857ff;text-transform:uppercase}
+.p-card h3{font-size:17px;margin:10px 0 7px}
+.p-card p{font-size:10px;line-height:1.8;color:#687385;min-height:36px}
+.p-specs{display:grid;gap:5px;margin:9px 0 14px}
+.p-specs span{font-size:9px;color:#596679}
+.p-price{font-size:18px;font-weight:900;margin:5px 0 13px;color:#101a2d}
+.p-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.p-order{background:#101a2d;color:white;padding:11px 12px;font-size:8px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.p-compare-check{display:flex;align-items:center;gap:6px;font-size:9px;color:#536175;padding:10px 0}
+.p-compare-check input{accent-color:#2857ff}
+.p-compare{padding:80px 8%;background:#101a2d;color:white}
+.p-compare h2{color:white}
+.p-compare>p{font-size:12px;line-height:1.9;color:#c7d2e2;max-width:700px}
+.p-compare-box{margin-top:25px;padding:22px;background:#1b2940;border:1px solid #42516a;min-height:90px}
+.p-compare-box table{width:100%;border-collapse:collapse;font-size:11px;text-align:left}
+.p-compare-box th,.p-compare-box td{padding:12px;border-bottom:1px solid #42516a;color:#e8eef7}
+.p-compare-box th{color:var(--p-lime)}
+.p-compare-empty{font-size:11px;color:#c7d2e2}
+.p-services{padding:85px 8%}
+.p-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.p-service{padding:25px;background:#fff;border-top:3px solid #2857ff}
+.p-service b{font-size:24px;color:#2857ff}
+.p-service h3{font-size:19px;margin:13px 0 8px}
+.p-service p{font-size:11px;line-height:1.9;color:#687385}
+.p-contact{padding:80px 8%;background:#c7f36b;display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}
+.p-contact p{font-size:13px;line-height:1.9;color:#46533b}
+.p-contact .p-btn{background:#101a2d;color:white}
+.p-contact-note{padding:22px;background:#e8f9c9;color:#52613f;font-size:11px;line-height:1.9}
+.p-disclaimer{padding:18px 8%;text-align:center;background:#e8ebf1;color:#687385;font-size:10px;line-height:1.8}
+.pulse .footer{background:#101a2d;color:#e8eef7}
+@media(max-width:900px){.p-grid{grid-template-columns:1fr 1fr}.p-hero{grid-template-columns:1fr}.p-hero-image{min-height:340px}.p-hero-image img{height:340px}.p-intro{display:block}.p-intro>p{margin-top:15px}.p-contact{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.p-top{font-size:8px;letter-spacing:1px}.p-hero{padding:58px 7%}.p-hero h1{font-size:54px;letter-spacing:-2px}.p-hero-image,.p-hero-image img{height:280px;min-height:280px}.p-benefits{grid-template-columns:1fr 1fr}.p-intro,.p-products,.p-services,.p-compare,.p-contact{padding:65px 7%}.p-product-head{display:block}.p-product-head>p{margin-top:12px}.p-grid{grid-template-columns:1fr}.p-card-photo{height:250px}.p-service-grid{grid-template-columns:1fr}.p-compare-box{overflow-x:auto}.p-contact{padding:65px 7%}}
+@media(prefers-reduced-motion:reduce){.p-card-photo img{transition:none}}
+</style></head>
+<body class="pulse">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="p-top"><span>PULSE · MOBILE & HIGH-TECH</span><span>Comparer · Choisir · Commander</span></div>
+<main>
+<section class="p-hero"><div class="p-hero-copy"><p class="p-kicker">La technologie à portée de main</p><h1>Le bon choix.<br><span>La bonne tech.</span></h1><p>Une boutique en ligne moderne pour présenter smartphones, ordinateurs et accessoires avec leurs caractéristiques, leurs visuels et un parcours de commande simple.</p><div class="p-actions"><a class="p-btn" href="#catalogue">Explorer le catalogue ↗</a><a class="p-btn alt" href="contact.html?projet=site-boutique">Créer ma boutique</a></div></div><div class="p-hero-image"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1400&q=85" alt="Smartphone moderne présenté sur un fond minimaliste" fetchpriority="high"><span class="p-hero-tag">Votre univers connecté.</span></div></section>
+<section class="p-benefits"><div class="p-benefit"><b>01 / PRODUITS</b><span>Fiches techniques détaillées</span></div><div class="p-benefit"><b>02 / CHOIX</b><span>Filtres par catégorie</span></div><div class="p-benefit"><b>03 / COMPARAISON</b><span>Comparer jusqu'à 2 modèles</span></div><div class="p-benefit"><b>04 / COMMANDE</b><span>Contact direct par WhatsApp</span></div></section>
+<section class="p-intro"><div><p class="p-kicker">Bienvenue chez PULSE</p><h2>Une boutique pensée pour bien choisir.</h2></div><p>Chaque fiche produit met en avant les informations utiles avant la prise de contact : caractéristiques, compatibilité, photos et prix indicatif. Les stocks et les tarifs définitifs sont confirmés par le vendeur.</p></section>
+<section class="p-products" id="catalogue"><div class="p-product-head"><div><p class="p-kicker">Sélection high-tech</p><h2>Le catalogue.</h2></div><p>Filtrez les produits par univers et sélectionnez deux modèles pour comparer leurs caractéristiques.</p></div>
+<div class="p-controls" role="group" aria-label="Filtrer les produits"><button class="p-filter" type="button" data-filter="all" aria-pressed="true">Tout voir</button><button class="p-filter" type="button" data-filter="smartphone" aria-pressed="false">Smartphones</button><button class="p-filter" type="button" data-filter="ordinateur" aria-pressed="false">Ordinateurs</button><button class="p-filter" type="button" data-filter="accessoire" aria-pressed="false">Accessoires</button></div>
+<div class="p-grid" id="pGrid">
+<article class="p-card" data-category="smartphone" data-name="Nova X Pro" data-storage="256 Go" data-screen="6,7 pouces OLED" data-camera="50 MP" data-battery="5000 mAh" data-price="Prix sur demande"><div class="p-card-photo"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85" alt="Smartphone moderne à écran tactile" loading="lazy"></div><div class="p-card-copy"><small>SMARTPHONE · PREMIUM</small><h3>Nova X Pro</h3><p>Un grand écran et une expérience mobile polyvalente.</p><div class="p-specs"><span>Écran : 6,7 pouces OLED</span><span>Stockage : 256 Go</span><span>Photo : 50 MP</span></div><div class="p-price">Prix sur demande</div><div class="p-card-actions"><a class="p-order" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20le%20Nova%20X%20Pro." target="_blank" rel="noopener noreferrer">Commander ↗</a></div><label class="p-compare-check"><input type="checkbox" class="p-compare-input"> Ajouter à la comparaison</label></div></article>
+<article class="p-card" data-category="smartphone" data-name="Nova Lite" data-storage="128 Go" data-screen="6,5 pouces LCD" data-camera="48 MP" data-battery="5000 mAh" data-price="Prix sur demande"><div class="p-card-photo"><img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=85" alt="Téléphone mobile élégant vu de dos" loading="lazy"></div><div class="p-card-copy"><small>SMARTPHONE · ESSENTIEL</small><h3>Nova Lite</h3><p>Un modèle pratique pour les usages du quotidien.</p><div class="p-specs"><span>Écran : 6,5 pouces LCD</span><span>Stockage : 128 Go</span><span>Photo : 48 MP</span></div><div class="p-price">Prix sur demande</div><div class="p-card-actions"><a class="p-order" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20le%20Nova%20Lite." target="_blank" rel="noopener noreferrer">Commander ↗</a></div><label class="p-compare-check"><input type="checkbox" class="p-compare-input"> Ajouter à la comparaison</label></div></article>
+<article class="p-card" data-category="ordinateur" data-name="Book Air 14" data-storage="512 Go SSD" data-screen="14 pouces" data-camera="Webcam HD" data-battery="Autonomie selon configuration" data-price="Prix sur demande"><div class="p-card-photo"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85" alt="Ordinateur portable fin ouvert sur un bureau" loading="lazy"></div><div class="p-card-copy"><small>ORDINATEUR · MOBILITÉ</small><h3>Book Air 14</h3><p>Un ordinateur compact pour travailler et étudier.</p><div class="p-specs"><span>Écran : 14 pouces</span><span>Stockage : 512 Go SSD</span><span>Webcam : HD</span></div><div class="p-price">Prix sur demande</div><div class="p-card-actions"><a class="p-order" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20le%20Book%20Air%2014." target="_blank" rel="noopener noreferrer">Commander ↗</a></div><label class="p-compare-check"><input type="checkbox" class="p-compare-input"> Ajouter à la comparaison</label></div></article>
+<article class="p-card" data-category="accessoire" data-name="Audio Pods" data-storage="Bluetooth" data-screen="Sans écran" data-camera="—" data-battery="Jusqu'à 6 h annoncées (exemple)" data-price="Prix sur demande"><div class="p-card-photo"><img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85" alt="Écouteurs sans fil et boîtier de recharge" loading="lazy"></div><div class="p-card-copy"><small>ACCESSOIRE · AUDIO</small><h3>Audio Pods</h3><p>Des écouteurs sans fil pour accompagner vos déplacements.</p><div class="p-specs"><span>Connexion : Bluetooth</span><span>Boîtier de recharge</span><span>Commandes tactiles</span></div><div class="p-price">Prix sur demande</div><div class="p-card-actions"><a class="p-order" href="https://wa.me/224624460422?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20les%20Audio%20Pods." target="_blank" rel="noopener noreferrer">Commander ↗</a></div><label class="p-compare-check"><input type="checkbox" class="p-compare-input"> Ajouter à la comparaison</label></div></article>
+</div></section>
+<section class="p-compare"><p class="p-kicker">Aide au choix</p><h2>Comparez les caractéristiques.</h2><p>Sélectionnez au maximum deux produits dans le catalogue. Les informations de cette démonstration sont fictives et servent à illustrer le fonctionnement d'un comparateur.</p><div class="p-compare-box" id="pCompare" aria-live="polite"><p class="p-compare-empty">Choisissez un ou deux produits pour afficher leur comparaison ici.</p></div></section>
+<section class="p-services"><p class="p-kicker">Une expérience d'achat plus claire</p><h2>Les bons outils pour votre boutique.</h2><div class="p-service-grid"><article class="p-service"><b>01</b><h3>Catalogue organisé</h3><p>Catégories, nouveautés, marques et produits mis en avant.</p></article><article class="p-service"><b>02</b><h3>Fiches détaillées</h3><p>Photos, caractéristiques, compatibilités, garanties et disponibilité.</p></article><article class="p-service"><b>03</b><h3>Commande directe</h3><p>Le client transmet sa demande au vendeur et confirme les détails avant paiement.</p></article></div></section>
+<section class="p-contact"><div><p class="p-kicker">Votre commerce mérite sa vitrine</p><h2>Faites passer votre boutique au digital.</h2><p>Nous pouvons adapter cette maquette à vos marques, vos produits réels, vos prix en GNF, vos stocks et votre mode de livraison ou de retrait.</p><a class="p-btn" href="https://wa.me/224624460422?text=Bonjour%20KEB'S%20Design%2C%20je%20souhaite%20cr%C3%A9er%20une%20boutique%20en%20ligne%20pour%20mes%20produits%20high-tech." target="_blank" rel="noopener noreferrer">Parler de ma boutique ↗</a></div><div class="p-contact-note"><b>À personnaliser :</b><br>Marques autorisées, références exactes, fiches techniques vérifiées, prix en GNF, garanties, disponibilité, livraison et coordonnées du vendeur.</div></section>
+<p class="p-disclaimer">PULSE est une boutique fictive créée pour cette démonstration. Les noms, références et caractéristiques produits sont illustratifs et ne décrivent pas des produits effectivement commercialisés. Les prix et disponibilités sont à confirmer par le vendeur. Les images sont des visuels d'inspiration.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+<script>
+(()=>{const cards=[...document.querySelectorAll('.p-card')];const filters=[...document.querySelectorAll('.p-filter')];const compare=document.getElementById('pCompare');let selected=[];
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));cards.forEach(card=>card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter)}));
+function render(){if(!selected.length){compare.innerHTML='<p class="p-compare-empty">Choisissez un ou deux produits pour afficher leur comparaison ici.</p>';return}
+const rows=[['Écran','screen'],['Stockage / connexion','storage'],['Photo','camera'],['Batterie','battery'],['Prix','price']];
+compare.innerHTML='<table><thead><tr><th>Caractéristique</th>'+selected.map(c=>'<th>'+c.dataset.name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([label,key])=>'<tr><td>'+label+'</td>'+selected.map(c=>'<td>'+c.dataset[key]+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+cards.forEach(card=>{const input=card.querySelector('.p-compare-input');input.addEventListener('change',()=>{if(input.checked){if(selected.length===2){input.checked=false;return}selected.push(card)}else selected=selected.filter(c=>c!==card);render()})});
+})();
+</script>
+</body></html>
