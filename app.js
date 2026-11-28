@@ -1,5 +1,28 @@
 // Formulaire : préparation d'un message WhatsApp (aucune donnée n'est enregistrée sur le site).
 const contactForm = document.getElementById("contactForm");
+const projectField = document.getElementById("projet");
+const projectLabels = {
+  "site-ecole": "Site web pour école ou établissement scolaire",
+  "site-restaurant": "Site web pour restaurant ou café",
+  "site-hotel": "Site web pour hôtel ou hébergement",
+  "site-boutique": "Site web pour boutique ou commerce",
+  "site-entreprise": "Site web pour entreprise ou services",
+  "site-salon-beaute": "Site web pour salon de beauté",
+  "site-coiffure": "Site web pour salon de coiffure ou barber shop",
+  "site-mode-couture": "Site web pour mode, couture ou prêt-à-porter",
+  "site-decoration": "Site web pour décoration ou architecture intérieure",
+  "site-btp-artisanat": "Site web pour BTP, construction ou artisanat",
+  "site-evenementiel": "Site web pour événementiel",
+  "site-immobilier": "Site web pour agence immobilière",
+  "site-spa-bien-etre": "Site web pour spa ou bien-être",
+  "site-bijouterie-accessoires": "Site web pour bijouterie ou accessoires",
+  "site-tourisme-transport": "Site web pour tourisme ou transport",
+  "site-sante": "Site web pour cabinet, clinique ou pharmacie"
+};
+const requestedProject = new URLSearchParams(window.location.search).get("projet");
+if (projectField && requestedProject && projectLabels[requestedProject]) {
+  projectField.value = projectLabels[requestedProject];
+}
 if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
