@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Concept de site vitrine pour entreprise de services : expertises, méthode, équipe, projets et demande de devis.">
+<meta name="theme-color" content="#152d3b"><title>ALTIS — Entreprise & services | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-entreprise.html">
+<style>
+.enterprise{--e-ink:#172d3a;--e-blue:#315d70;--e-lime:#c7e36b;--e-paper:#f4f5f1;--e-muted:#68777a;background:var(--e-paper);color:var(--e-ink);font-family:Arial,sans-serif}
+.enterprise .header{background:#142b37;color:#fff;border:0}.enterprise .site-nav a{color:#f2f5f3}.enterprise .site-nav .navbtn{background:var(--e-lime);color:#172d3a!important;border-color:var(--e-lime)}
+.e-top{padding:12px 7%;display:flex;justify-content:space-between;gap:12px;background:#e5eae5;color:#355261;font-size:9px;letter-spacing:2px;font-weight:900;text-transform:uppercase}
+.e-hero{background:#152d3b;color:white;padding:75px 8% 65px;position:relative;overflow:hidden}
+.e-hero:after{content:"ALTIS";position:absolute;right:-20px;bottom:-100px;font-size:clamp(180px,30vw,390px);font-weight:900;letter-spacing:-.09em;color:#ffffff08;pointer-events:none}
+.e-hero-inner{display:grid;grid-template-columns:1fr .9fr;gap:7%;align-items:center;position:relative;z-index:1}
+.e-kicker{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#c7e36b}
+.e-hero h1{font-size:clamp(48px,6.4vw,86px);line-height:.98;letter-spacing:-4px;margin:22px 0;font-weight:800}
+.e-hero h1 span{color:var(--e-lime)}
+.e-hero-copy>p:not(.e-kicker){max-width:510px;color:#cbd7d8;font-size:14px;line-height:2}
+.e-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.e-btn{display:inline-block;background:var(--e-lime);color:#172d3a;padding:16px 20px;font-size:9px;letter-spacing:1.2px;font-weight:900;text-transform:uppercase}
+.e-btn.alt{background:transparent;color:white;border:1px solid #78909a}
+.e-hero-photo{position:relative;min-height:480px}
+.e-hero-photo img{width:100%;height:480px;object-fit:cover;display:block;filter:saturate(.75)}
+.e-photo-tag{position:absolute;bottom:-15px;left:-18px;background:var(--e-lime);color:#172d3a;padding:19px 22px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.e-stats{display:grid;grid-template-columns:repeat(4,1fr);background:#e4eae4;padding:27px 8%;gap:15px}
+.e-stat{border-left:2px solid var(--e-blue);padding:5px 0 5px 17px}.e-stat b{display:block;font-size:25px;color:#1e4858}.e-stat span{font-size:9px;letter-spacing:1px;color:#68777a;text-transform:uppercase}
+.e-intro{padding:100px 9%;display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;align-items:start}
+.e-intro h2,.e-section h2,.e-method h2,.e-team h2,.e-contact h2{font-size:clamp(36px,4.5vw,61px);line-height:1.05;letter-spacing:-2px;margin:16px 0;font-weight:700;color:#172d3a}
+.e-intro-copy p{font-size:14px;line-height:2;color:#68777a;margin:0 0 18px}
+.e-services{background:#e6ebe6;padding:90px 8%}
+.e-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}
+.e-heading>p{max-width:380px;color:#68777a;font-size:12px;line-height:1.9}
+.e-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.e-service{background:#f8f9f5;padding:27px 24px;min-height:220px;border-bottom:3px solid transparent;transition:transform .3s,border-color .3s}
+.e-service:hover{transform:translateY(-5px);border-color:var(--e-lime)}
+.e-service small{font-size:9px;letter-spacing:2px;color:#66818a;font-weight:900}
+.e-service h3{font-size:22px;margin:17px 0 10px;color:#183644}
+.e-service p{font-size:12px;line-height:1.9;color:#6d7b7d}
+.e-feature{display:grid;grid-template-columns:1fr 1fr;background:#173746;color:white}
+.e-feature img{width:100%;height:100%;min-height:490px;object-fit:cover}
+.e-feature-copy{padding:85px 10%;display:flex;flex-direction:column;justify-content:center}
+.e-feature-copy h2{font-size:clamp(38px,4.5vw,58px);line-height:1.05;margin:17px 0;color:white;letter-spacing:-2px}
+.e-feature-copy p{font-size:13px;line-height:2;color:#c7d5d6}
+.e-checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.e-check{padding:13px 0;border-top:1px solid #68838a;font-size:11px;color:#e3ece7}
+.e-method{padding:100px 8%}
+.e-method-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.e-step{border-top:1px solid #a7b4ad;padding-top:18px}
+.e-step b{font-size:36px;color:#66838b;font-weight:400}
+.e-step h3{font-size:18px;margin:14px 0 9px}
+.e-step p{font-size:11px;line-height:1.9;color:#68777a}
+.e-projects{padding:90px 8%;background:#e5eae5}
+.e-project-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:15px}
+.e-project{position:relative;min-height:300px;overflow:hidden;background:#234}
+.e-project img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .6s;filter:brightness(.78)}
+.e-project:hover img{transform:scale(1.05)}
+.e-project span{position:absolute;bottom:20px;left:20px;color:white;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.e-team{padding:90px 8%;display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:center}
+.e-team img{width:100%;height:380px;object-fit:cover}
+.e-team p{font-size:13px;line-height:2;color:#68777a}
+.e-contact{padding:85px 9%;background:#c7e36b;display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}
+.e-contact h2{margin:12px 0}.e-contact p{font-size:13px;line-height:1.9;color:#435b4e}
+.e-contact .e-btn{background:#172d3a;color:white}
+.e-contact-info{padding:23px;background:#edf4d8;font-size:12px;line-height:2;color:#4d6656}
+.e-disclaimer{padding:18px 8%;text-align:center;font-size:10px;line-height:1.8;color:#657479;background:#e5eae5}
+.enterprise .footer{background:#142b37;color:#e5ece8}
+@media(max-width:850px){.e-hero-inner{grid-template-columns:1fr}.e-hero-photo{min-height:360px}.e-hero-photo img{height:360px}.e-intro,.e-team{grid-template-columns:1fr;gap:25px}.e-service-grid{grid-template-columns:1fr 1fr}.e-feature{grid-template-columns:1fr}.e-feature img{min-height:340px;max-height:400px}.e-method-grid{grid-template-columns:1fr 1fr}.e-project-grid{grid-template-columns:1fr 1fr}.e-project:first-child{grid-column:span 2}.e-contact{grid-template-columns:1fr;gap:20px}}
+@media(max-width:520px){.e-top{font-size:8px;letter-spacing:1px}.e-hero{padding:60px 7%}.e-hero h1{font-size:52px;letter-spacing:-2px}.e-stats{grid-template-columns:1fr 1fr;padding:22px 7%}.e-intro,.e-services,.e-method,.e-projects,.e-team{padding:70px 7%}.e-service-grid,.e-method-grid,.e-project-grid{grid-template-columns:1fr}.e-project:first-child{grid-column:auto}.e-project{min-height:250px}.e-checks{grid-template-columns:1fr}.e-contact{padding:70px 7%}}
+@media(prefers-reduced-motion:reduce){.e-service,.e-project img{transition:none}}
+</style></head>
+<body class="enterprise">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="e-top"><span>ALTIS · ENTREPRISE & SERVICES</span><span>Expertise · Engagement · Résultats</span></div>
+<main>
+<section class="e-hero"><div class="e-hero-inner"><div class="e-hero-copy"><p class="e-kicker">Partenaire de vos ambitions</p><h1>Des idées.<br>Une équipe.<br><span>Du concret.</span></h1><p>Un site professionnel pour expliquer votre activité, valoriser vos expertises et transformer les visites en demandes de contact qualifiées.</p><div class="e-actions"><a class="e-btn" href="#expertises">Découvrir nos expertises ↗</a><a class="e-btn alt" href="contact.html?projet=site-entreprise">Demander un devis</a></div></div><div class="e-hero-photo"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" alt="Espace de travail contemporain dans les bureaux d'une entreprise" fetchpriority="high"><span class="e-photo-tag">Construire la confiance, chaque jour.</span></div></div></section>
+<section class="e-stats"><div class="e-stat"><b>01</b><span>Votre vision</span></div><div class="e-stat"><b>02</b><span>Notre méthode</span></div><div class="e-stat"><b>03</b><span>Un plan clair</span></div><div class="e-stat"><b>04</b><span>Un suivi humain</span></div></section>
+<section class="e-intro"><div><p class="e-kicker">Qui sommes-nous ?</p><h2>Une entreprise tournée vers l'action.</h2></div><div class="e-intro-copy"><p>Présentez ici l'histoire de votre entreprise, votre domaine d'activité, votre implantation et les besoins auxquels vous répondez. Une présentation précise aide vos futurs clients à comprendre rapidement votre valeur.</p><p>Expliquez vos engagements, vos méthodes de travail et les personnes qui accompagnent les projets. Les textes, coordonnées et informations de cette maquette sont à personnaliser selon votre activité réelle.</p></div></section>
+<section class="e-services e-section" id="expertises"><div class="e-heading"><div><p class="e-kicker">Nos domaines d'intervention</p><h2>Des expertises qui se complètent.</h2></div><p>Structurez vos prestations en offres faciles à comprendre. Chaque service peut disposer de sa propre page détaillée.</p></div><div class="e-service-grid">
+<article class="e-service"><small>01 / CONSEIL</small><h3>Stratégie & accompagnement</h3><p>Analyse des besoins, recommandations, planification et suivi des objectifs.</p></article>
+<article class="e-service"><small>02 / OPÉRATIONS</small><h3>Prestations professionnelles</h3><p>Décrivez vos interventions, vos domaines de spécialité et vos livrables.</p></article>
+<article class="e-service"><small>03 / SOLUTIONS</small><h3>Solutions sur mesure</h3><p>Présentez vos offres adaptées aux contraintes de chaque client.</p></article>
+<article class="e-service"><small>04 / TECHNIQUE</small><h3>Expertise & réalisation</h3><p>Expliquez vos compétences techniques, outils et processus de qualité.</p></article>
+<article class="e-service"><small>05 / ASSISTANCE</small><h3>Support & maintenance</h3><p>Précisez vos modalités d'assistance, de disponibilité et de suivi.</p></article>
+<article class="e-service"><small>06 / PARTENARIAT</small><h3>Collaboration durable</h3><p>Montrez comment vous accompagnez vos clients dans la durée.</p></article>
+</div></section>
+<section class="e-feature"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85" alt="Équipe professionnelle en réunion autour d'une table" loading="lazy"><div class="e-feature-copy"><p class="e-kicker">Pourquoi nous choisir ?</p><h2>La confiance se construit avec des preuves.</h2><p>Présentez des informations vérifiables : qualifications, références autorisées, réalisations documentées, processus de travail et interlocuteurs clairement identifiés.</p><div class="e-checks"><div class="e-check">✓ Un interlocuteur identifié</div><div class="e-check">✓ Des offres détaillées</div><div class="e-check">✓ Des étapes transparentes</div><div class="e-check">✓ Un suivi défini ensemble</div></div></div></section>
+<section class="e-method"><p class="e-kicker">Notre méthode</p><h2>Du premier échange à la livraison.</h2><div class="e-method-grid">
+<article class="e-step"><b>01</b><h3>Écouter</h3><p>Comprendre votre besoin, votre contexte et vos priorités.</p></article>
+<article class="e-step"><b>02</b><h3>Proposer</h3><p>Présenter une solution, un périmètre et des conditions claires.</p></article>
+<article class="e-step"><b>03</b><h3>Réaliser</h3><p>Avancer par étapes avec validation et échanges réguliers.</p></article>
+<article class="e-step"><b>04</b><h3>Accompagner</h3><p>Remettre les livrables et préciser les modalités de suivi.</p></article>
+</div></section>
+<section class="e-projects"><div class="e-heading"><div><p class="e-kicker">Nos domaines en images</p><h2>Montrez votre savoir-faire.</h2></div><p>Une sélection de photographies illustratives à remplacer par les projets et interventions réels de votre entreprise.</p></div><div class="e-project-grid">
+<div class="e-project"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85" alt="Architecture contemporaine d'un immeuble de bureaux" loading="lazy"><span>Environnement professionnel</span></div>
+<div class="e-project"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85" alt="Professionnelle travaillant sur un projet technique" loading="lazy"><span>Expertise technique</span></div>
+<div class="e-project"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85" alt="Réunion d'équipe et collaboration professionnelle" loading="lazy"><span>Travail d'équipe</span></div>
+</div></section>
+<section class="e-team"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=85" alt="Équipe diverse collaborant autour d'un projet" loading="lazy"><div><p class="e-kicker">Les femmes et les hommes</p><h2>Présentez celles et ceux qui font votre entreprise.</h2><p>Ajoutez les portraits, fonctions, parcours et domaines de responsabilité de vos collaborateurs. Une équipe visible rend votre entreprise plus accessible et plus humaine.</p><a class="e-btn" href="contact.html?projet=site-entreprise">Créer la page de mon équipe ↗</a></div></section>
+<section class="e-contact"><div><p class="e-kicker">Parlons de votre prochain projet</p><h2>Décrivez votre besoin. Construisons la suite.</h2><p>Un formulaire clair permet de recueillir le nom de l'entreprise, le secteur, le service recherché et les coordonnées de contact, sans demander d'informations inutiles.</p><a class="e-btn" href="https://wa.me/224624460422?text=Bonjour%20KEB'S%20Design%2C%20je%20souhaite%20discuter%20d'un%20site%20pour%20mon%20entreprise." target="_blank" rel="noopener noreferrer">Contacter KEB'S Design ↗</a></div><div class="e-contact-info"><b>ALTIS · Exemple de présentation</b><br>Nom, adresse, téléphone, horaires et références de l'entreprise seront remplacés par vos informations exactes. Le formulaire de devis peut être adapté à vos services.</div></section>
+<p class="e-disclaimer">ALTIS est une entreprise fictive créée pour illustrer une possibilité de site vitrine. Les services, images et contenus sont des exemples. Les photographies sont illustratives et ne constituent pas des références de réalisations de KEB’S Design.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+</body></html>
