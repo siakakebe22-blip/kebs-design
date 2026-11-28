@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Maquette de site web BTP et construction : chantiers, services, équipements, réalisations et demande de devis.">
+<meta name="theme-color" content="#171b1c"><title>AXIOME BTP — Construction & ingénierie | KEB'S Design</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="canonical" href="https://siakakebe22-blip.github.io/kebs-design/demo-btp.html">
+<style>
+.btp-page{--night:#171b1c;--steel:#252d30;--yellow:#f2b632;--white:#f4f2ec;--muted:#aeb5b3;background:var(--white);color:var(--night);font-family:Arial,sans-serif}
+.btp-page .header{background:#171b1c;color:white;border:0}.btp-page .site-nav a{color:#e5e7e4}.btp-page .site-nav .navbtn{background:var(--yellow);color:#171b1c!important;border-color:var(--yellow)}
+.btp-topline{background:var(--yellow);padding:9px 7%;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+.btp-hero{min-height:680px;display:grid;grid-template-columns:1fr 1fr;background:var(--night);color:white}
+.btp-hero-copy{padding:95px 8vw 90px 9vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.btp-kicker{color:var(--yellow);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.btp-hero h1{font-size:clamp(48px,6.5vw,86px);line-height:.94;letter-spacing:-3px;margin:24px 0;font-weight:900;text-transform:uppercase}
+.btp-hero h1 span{color:var(--yellow)}
+.btp-hero-copy>p:not(.btp-kicker){color:#c3c9c7;line-height:1.9;font-size:15px;max-width:490px}
+.btp-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btp-btn{padding:16px 20px;background:var(--yellow);color:#171b1c;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.btp-btn-outline{border:1px solid #778184;color:white;padding:16px 20px;font-size:11px;font-weight:800;text-transform:uppercase}
+.btp-hero-media{position:relative;min-height:560px;overflow:hidden}.btp-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171b1c55,transparent 45%),linear-gradient(0deg,#171b1c66,transparent 40%)}
+.btp-hero-media img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;animation:btpIn 1s ease both}
+.btp-stamp{position:absolute;z-index:2;bottom:34px;left:34px;border-left:4px solid var(--yellow);padding:10px 16px;background:#171b1cd9;color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.btp-stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--yellow);padding:25px 8%;gap:20px}
+.btp-stat strong{display:block;font-size:30px;font-weight:900}.btp-stat span{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800}
+.btp-intro{padding:100px 9%;display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;align-items:center}
+.btp-heading{font-size:clamp(36px,4.5vw,58px);line-height:1.02;letter-spacing:-2px;text-transform:uppercase;margin:15px 0;font-weight:900}
+.btp-intro p:last-child{font-size:15px;line-height:2;color:#596265}
+.btp-services{padding:90px 9%;background:#e5e7e4}
+.btp-section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}
+.btp-section-head>p{max-width:350px;color:#596265;line-height:1.8;font-size:13px}
+.btp-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.btp-service{background:white;position:relative;overflow:hidden}
+.btp-service img{width:100%;height:220px;display:block;object-fit:cover;transition:transform .6s}
+.btp-service:hover img{transform:scale(1.06)}
+.btp-service div{padding:24px}.btp-service small{font-size:10px;color:#9a6a0e;font-weight:900;letter-spacing:2px}.btp-service h3{font-size:22px;text-transform:uppercase;margin:12px 0}.btp-service p{color:#687174;font-size:13px;line-height:1.8}
+.btp-projects{padding:95px 8%;background:var(--night);color:white}
+.btp-projects .btp-section-head>p{color:#b9c0be}
+.btp-project-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:240px 220px;gap:14px}
+.btp-project-grid figure{margin:0;position:relative;overflow:hidden;background:#30383a}
+.btp-project-grid figure:first-child{grid-row:span 2}
+.btp-project-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.btp-project-grid figure:hover img{transform:scale(1.06)}
+.btp-project-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 18px 16px;background:linear-gradient(transparent,#000b);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.btp-method{padding:100px 9%;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}
+.btp-method h2{font-size:clamp(36px,4.5vw,55px);line-height:1.03;text-transform:uppercase;font-weight:900;margin:16px 0}
+.btp-method>div:first-child p:last-child{color:#687174;line-height:1.9}
+.btp-steps{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.btp-steps article{border-top:3px solid var(--yellow);padding:18px 0}.btp-steps b{font-size:13px;color:#a06e0d}.btp-steps h3{font-size:19px;text-transform:uppercase;margin:10px 0}.btp-steps p{font-size:13px;color:#687174;line-height:1.8}
+.btp-quote{background:var(--yellow);padding:75px 9%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}
+.btp-quote h2{font-size:clamp(32px,4vw,50px);line-height:1.02;text-transform:uppercase;margin:12px 0;max-width:760px}
+.btp-quote p{font-size:13px;line-height:1.8;max-width:650px}
+.btp-quote a{display:inline-block;background:var(--night);color:white;padding:18px 22px;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.btp-note{padding:18px 8%;background:#e5e7e4;color:#596265;text-align:center;font-size:11px}
+.btp-page .footer{background:#171b1c;color:#d3d8d6}
+@keyframes btpIn{from{opacity:.55;transform:scale(1.07)}to{opacity:1;transform:scale(1)}}
+@media(max-width:800px){.btp-hero{grid-template-columns:1fr}.btp-hero-copy{padding:75px 7% 55px}.btp-hero-media{min-height:400px}.btp-intro,.btp-method{grid-template-columns:1fr;padding:70px 7%;gap:28px}.btp-services,.btp-projects{padding:70px 7%}.btp-service-grid{grid-template-columns:1fr 1fr}.btp-section-head{display:block}.btp-section-head>p{margin-top:15px}.btp-project-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 190px}.btp-project-grid figure:first-child{grid-row:auto;grid-column:span 2}.btp-quote{grid-template-columns:1fr;padding:65px 7%}.btp-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.btp-topline{font-size:8px;letter-spacing:1px}.btp-hero h1{font-size:49px}.btp-hero-media{min-height:300px}.btp-service-grid{grid-template-columns:1fr}.btp-service img{height:210px}.btp-project-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,210px)}.btp-project-grid figure:first-child{grid-column:auto}.btp-steps{grid-template-columns:1fr}.btp-stat strong{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.btp-hero-media img{animation:none}.btp-service img,.btp-project-grid img{transition:none}}
+</style>
+</head>
+<body class="btp-page">
+<header class="header"><a class="brand" href="index.html" aria-label="Accueil KEB'S Design"><img src="/kebs-design/brand.svg" alt="KEB'S Design"></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="site-nav"><a href="index.html">Accueil</a><a href="services.html">Services</a><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="demonstrations.html">Démonstrations</a><a href="contact.html" class="navbtn">Contact ↗</a></nav></header>
+<div class="btp-topline"><span>AXIOME BTP · Construction & ingénierie</span><span>Concevoir · bâtir · transformer</span></div>
+<main>
+<section class="btp-hero"><div class="btp-hero-copy"><p class="btp-kicker">Bâtir avec méthode. Construire durablement.</p><h1>La vision<br>devient <span>structure.</span></h1><p>Une présence digitale solide pour les entreprises de construction, bureaux d’études, entrepreneurs et artisans du bâtiment. Présentez vos expertises, vos chantiers et votre savoir-faire avec impact.</p><div class="btp-actions"><a class="btp-btn" href="contact.html?projet=site-btp-artisanat">Demander un devis ↗</a><a class="btp-btn-outline" href="#realisations">Voir les projets</a></div></div><div class="btp-hero-media"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=85" alt="Équipe de construction et engins sur un chantier" fetchpriority="high"><span class="btp-stamp">L’exigence à chaque étape</span></div></section>
+<section class="btp-stats"><div class="btp-stat"><strong>01</strong><span>Étude & conseil</span></div><div class="btp-stat"><strong>02</strong><span>Gros œuvre</span></div><div class="btp-stat"><strong>03</strong><span>Second œuvre</span></div><div class="btp-stat"><strong>04</strong><span>Finitions</span></div></section>
+<section class="btp-intro"><div><p class="btp-kicker">Votre entreprise, votre signature</p><h2 class="btp-heading">Du terrain à la confiance.</h2></div><p>Les clients veulent comprendre ce que vous réalisez, voir des exemples de chantiers et savoir comment vous contacter. Cette maquette propose une vitrine structurée, visuelle et rassurante : services, galerie, méthode de travail et demande de devis accessible depuis chaque page.</p></section>
+<section class="btp-services"><div class="btp-section-head"><div><p class="btp-kicker">Nos domaines d’intervention</p><h2 class="btp-heading">Des compétences qui construisent.</h2></div><p>Présentez vos métiers, vos équipements et les types de projets que votre entreprise souhaite accompagner.</p></div><div class="btp-service-grid">
+<article class="btp-service"><img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=1000&q=85" alt="Structure en béton et travaux de gros œuvre" loading="lazy"><div><small>01 / STRUCTURE</small><h3>Gros œuvre</h3><p>Terrassement, fondations, maçonnerie, béton armé et élévation des structures.</p></div></article>
+<article class="btp-service"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85" alt="Plans d'architecture et étude de construction" loading="lazy"><div><small>02 / ÉTUDES</small><h3>Études & conception</h3><p>Études techniques, plans, métrés, estimation et préparation des travaux.</p></div></article>
+<article class="btp-service"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Bâtiment contemporain achevé avec aménagement extérieur" loading="lazy"><div><small>03 / FINITIONS</small><h3>Rénovation & finition</h3><p>Aménagement intérieur, revêtements, peinture, plomberie et finitions.</p></div></article>
+</div></section>
+<section class="btp-projects" id="realisations"><div class="btp-section-head"><div><p class="btp-kicker">Galerie de démonstration</p><h2 class="btp-heading">Le savoir-faire en images.</h2></div><p>Un espace portfolio pour classer les projets par type : bâtiments, routes, rénovation, ouvrages et travaux spécialisés.</p></div><div class="btp-project-grid">
+<figure><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1300&q=85" alt="Immeuble contemporain de grande hauteur" loading="lazy"><figcaption>Architecture & bâtiments</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1590725140246-20acddc5b0ad?auto=format&fit=crop&w=900&q=85" alt="Travaux de construction d'une structure en béton" loading="lazy"><figcaption>Chantier & gros œuvre</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture moderne et lignes géométriques" loading="lazy"><figcaption>Conception & design</figcaption></figure>
+</div></section>
+<section class="btp-method"><div><p class="btp-kicker">Une organisation lisible</p><h2>Un chantier se prépare. Un projet aussi.</h2><p>Une page dédiée à votre méthode aide vos futurs clients à comprendre les échanges, les validations et les étapes avant le démarrage des travaux.</p></div><div class="btp-steps">
+<article><b>ÉTAPE 01</b><h3>Écoute du besoin</h3><p>Nature du projet, localisation, contraintes et objectifs.</p></article>
+<article><b>ÉTAPE 02</b><h3>Étude & devis</h3><p>Visite, analyse technique, estimation et proposition détaillée.</p></article>
+<article><b>ÉTAPE 03</b><h3>Planification</h3><p>Organisation des ressources, calendrier et préparation du chantier.</p></article>
+<article><b>ÉTAPE 04</b><h3>Exécution & suivi</h3><p>Coordination, contrôle des étapes et communication avec le client.</p></article>
+</div></section>
+<section class="btp-quote"><div><p class="btp-kicker">Parlons de votre prochain chantier</p><h2>Votre expertise mérite une vitrine à sa hauteur.</h2><p>Adaptez cette maquette à votre entreprise, vos références vérifiées, vos équipes et vos coordonnées.</p></div><a href="https://wa.me/224624460422?text=Bonjour%20KEB%27S%20Design%2C%20je%20souhaite%20un%20site%20web%20pour%20mon%20entreprise%20BTP." target="_blank" rel="noopener noreferrer">Parler de mon projet ↗</a></section>
+<p class="btp-note">Maquette fictive de démonstration. AXIOME BTP et les prestations présentées sont illustratives ; les photographies sont des visuels d’inspiration et ne constituent pas des références de chantiers réalisés par KEB’S Design.</p>
+</main>
+<footer class="footer"><p>© 2026 KEB'S Design · Guinée</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p></footer>
+<script src="app.js"></script>
+</body></html>
