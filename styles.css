@@ -541,3 +541,10 @@ footer small {
     transition: none !important;
   }
 }
+
+/* Apparitions au défilement */
+.js-enabled .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.js-enabled .reveal.is-visible { opacity: 1; transform: translateY(0); }
+nav a:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+footer a:hover { color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .js-enabled .reveal { opacity: 1; transform: none; transition: none; } }
