@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siakakebe22-blip.github.io/kebs-design/sitemap.xml
