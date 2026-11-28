@@ -635,3 +635,14 @@ footer a:hover { color: var(--gold); }
 @media(prefers-reduced-motion:reduce){
   .mn-service-row:hover .mn-service-visual img{transform:none}
 }
+
+
+/* Recherche et filtres de la galerie de démonstrations */
+.demo-tools{margin:0 0 28px;padding:22px;background:#fff;border:1px solid #e8e3d9;border-radius:14px}
+.demo-search-label{display:block;font-weight:800;color:#101d3c;margin-bottom:12px}
+.demo-controls{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(210px,.8fr);gap:12px}
+.demo-controls input,.demo-controls select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #d9dce2;border-radius:7px;background:#fff;color:#101d3c;font:inherit;outline-offset:3px}
+.demo-controls input:focus,.demo-controls select:focus{border-color:#b58a32;outline:2px solid #e8bd5840}
+.demo-count{margin-top:10px;color:#687184;font-size:13px}
+.demo-card[hidden]{display:none!important}
+@media(max-width:560px){.demo-controls{grid-template-columns:1fr}.demo-tools{padding:17px}}
