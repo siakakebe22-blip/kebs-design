@@ -55,6 +55,16 @@ if (contactForm) {
 
 document.documentElement.classList.add("js-enabled");
 
+// Images distantes : afficher un visuel de secours si un hébergeur ne répond pas.
+document.addEventListener("error", (event) => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied === "true") return;
+  image.dataset.fallbackApplied = "true";
+  image.src = "/kebs-design/image-fallback.svg";
+  image.alt = "Visuel temporairement indisponible — KEB'S Design";
+}, true);
+
+
 // Animations d'apparition, avec solution de repli si IntersectionObserver n'est pas disponible.
 const revealItems = document.querySelectorAll(".services .grid article,.about > *, .contact > *, .agency-gallery > *");
 revealItems.forEach((item) => item.classList.add("reveal"));
