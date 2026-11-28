@@ -1,47 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
-<title id="title">Illustration d'applications mobiles</title><desc id="desc">Deux smartphones affichant des interfaces d'applications numériques sur un fond bleu nuit et or.</desc>
+<title id="title">Conception d'applications mobiles</title>
+<desc id="desc">Deux smartphones élégants présentent des interfaces d'applications modernes sur un fond bleu nuit et or.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b49"/><stop offset="1" stop-color="#08111f"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d99e"/><stop offset="1" stop-color="#c39443"/></linearGradient>
- <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8f5ed"/><stop offset="1" stop-color="#e8edf4"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#000" flood-opacity=".38"/></filter>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20385e"/><stop offset="1" stop-color="#07111f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dda5"/><stop offset="1" stop-color="#c18e39"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#e8edf4"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-30%" width="180%" height="170%"><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000" flood-opacity=".45"/></filter>
 </defs>
-<rect width="900" height="560" rx="30" fill="url(#bg)"/>
-<circle cx="730" cy="100" r="150" fill="#d9b56d" opacity=".08"/><circle cx="180" cy="480" r="190" fill="#d9b56d" opacity=".06"/>
-<path d="M65 110h240M65 126h150" stroke="#d9b56d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-<g filter="url(#shadow)" transform="translate(315 54) rotate(-8 115 220)">
- <rect x="0" y="0" width="230" height="450" rx="34" fill="#050a12" stroke="#d9b56d" stroke-width="3"/>
- <rect x="12" y="15" width="206" height="420" rx="25" fill="url(#screen)"/>
- <rect x="78" y="23" width="74" height="9" rx="5" fill="#17243a"/>
- <text x="32" y="68" fill="#14243b" font-family="Arial" font-size="17" font-weight="700">Bonjour !</text>
- <text x="32" y="91" fill="#66758a" font-family="Arial" font-size="10">Votre espace numérique</text>
- <rect x="28" y="112" width="174" height="86" rx="13" fill="#142944"/>
- <circle cx="65" cy="155" r="21" fill="#d9b56d"/>
- <path d="M57 155h16M65 147v16" stroke="#142944" stroke-width="3" stroke-linecap="round"/>
- <text x="96" y="150" fill="#fff" font-family="Arial" font-size="12" font-weight="700">Tableau de bord</text>
- <text x="96" y="169" fill="#c8d1dd" font-family="Arial" font-size="9">Tout en un seul endroit</text>
- <g fill="#fff" stroke="#dbe1e9"><rect x="28" y="214" width="78" height="76" rx="10"/><rect x="124" y="214" width="78" height="76" rx="10"/><rect x="28" y="302" width="78" height="76" rx="10"/><rect x="124" y="302" width="78" height="76" rx="10"/></g>
- <g fill="#d9b56d"><circle cx="67" cy="242" r="12"/><circle cx="163" cy="242" r="12"/><circle cx="67" cy="330" r="12"/><circle cx="163" cy="330" r="12"/></g>
- <g stroke="#142944" stroke-width="2.5" stroke-linecap="round"><path d="M60 242h14M67 235v14M157 242h12M163 236v12M60 330h14M67 323v14M157 330h12M163 324v12"/></g>
- <rect x="28" y="393" width="174" height="25" rx="8" fill="#d9b56d"/>
+<rect width="900" height="560" rx="28" fill="url(#bg)"/>
+<circle cx="710" cy="90" r="185" fill="#d9b56d" opacity=".08"/><circle cx="170" cy="485" r="210" fill="#8da3c4" opacity=".07"/>
+<path d="M72 110h170M72 125h105" stroke="#d9b56d" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<text x="72" y="222" fill="#f7f4ec" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="1">APPLICATIONS</text>
+<text x="72" y="260" fill="#e7c477" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">MOBILES & WEB</text>
+<text x="72" y="294" fill="#b8c4d5" font-family="Arial,sans-serif" font-size="13">Des expériences simples, utiles et élégantes.</text>
+<g filter="url(#shadow)" transform="translate(335 48) rotate(-7 112 220)">
+ <rect width="224" height="456" rx="35" fill="#050a12" stroke="#d9b56d" stroke-width="3"/>
+ <rect x="12" y="14" width="200" height="428" rx="26" fill="url(#screen)"/>
+ <rect x="76" y="22" width="72" height="9" rx="5" fill="#182944"/>
+ <text x="30" y="70" fill="#14243b" font-family="Arial,sans-serif" font-size="17" font-weight="700">Bonjour !</text>
+ <text x="30" y="91" fill="#78869a" font-family="Arial,sans-serif" font-size="10">Votre espace, en un seul endroit</text>
+ <rect x="27" y="111" width="170" height="105" rx="14" fill="#142944"/>
+ <text x="43" y="141" fill="#d9b56d" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">VOTRE ACTIVITÉ</text>
+ <text x="43" y="174" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700">Bienvenue</text>
+ <path d="M43 191h110" stroke="#d9b56d" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+ <g fill="#fff" stroke="#dbe1e9"><rect x="27" y="231" width="78" height="76" rx="10"/><rect x="119" y="231" width="78" height="76" rx="10"/><rect x="27" y="320" width="78" height="76" rx="10"/><rect x="119" y="320" width="78" height="76" rx="10"/></g>
+ <g fill="#d9b56d"><circle cx="66" cy="258" r="13"/><circle cx="158" cy="258" r="13"/><circle cx="66" cy="347" r="13"/><circle cx="158" cy="347" r="13"/></g>
+ <g stroke="#142944" stroke-width="2.5" stroke-linecap="round"><path d="M59 258h14M66 251v14M151 258h14M158 251v14M59 347h14M66 340v14M151 347h14M158 340v14"/></g>
+ <rect x="27" y="408" width="170" height="20" rx="7" fill="#d9b56d"/>
 </g>
-<g filter="url(#shadow)" transform="translate(535 105) rotate(8 105 190)">
- <rect x="0" y="0" width="210" height="390" rx="32" fill="#050a12" stroke="#f0d69b" stroke-width="3"/>
- <rect x="11" y="14" width="188" height="362" rx="24" fill="#f8f5ed"/>
- <rect x="74" y="21" width="62" height="8" rx="4" fill="#17243a"/>
- <text x="28" y="66" fill="#14243b" font-family="Arial" font-size="15" font-weight="700">Mes services</text>
- <text x="28" y="86" fill="#718096" font-family="Arial" font-size="9">Une expérience simple et rapide</text>
- <rect x="26" y="105" width="158" height="80" rx="12" fill="#142944"/>
- <path d="M43 151l22-24 18 17 18-27 23 34" fill="none" stroke="#d9b56d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
- <rect x="26" y="201" width="158" height="48" rx="9" fill="#fff" stroke="#dce2e9"/>
- <circle cx="49" cy="225" r="12" fill="#d9b56d"/><path d="M44 225h10M49 220v10" stroke="#142944" stroke-width="2"/>
- <text x="70" y="222" fill="#14243b" font-family="Arial" font-size="10" font-weight="700">Commandes</text><text x="70" y="236" fill="#718096" font-family="Arial" font-size="8">Suivi en temps réel</text>
- <rect x="26" y="260" width="158" height="48" rx="9" fill="#fff" stroke="#dce2e9"/>
- <circle cx="49" cy="284" r="12" fill="#d9b56d"/><path d="M43 284h12M49 278v12" stroke="#142944" stroke-width="2"/>
- <text x="70" y="281" fill="#14243b" font-family="Arial" font-size="10" font-weight="700">Notifications</text><text x="70" y="295" fill="#718096" font-family="Arial" font-size="8">Restez informé</text>
- <rect x="26" y="321" width="158" height="35" rx="8" fill="#d9b56d"/>
+<g filter="url(#shadow)" transform="translate(570 105) rotate(8 100 185)">
+ <rect width="202" height="390" rx="32" fill="#050a12" stroke="#e6c579" stroke-width="3"/>
+ <rect x="11" y="14" width="180" height="362" rx="24" fill="#f8f5ed"/>
+ <rect x="71" y="21" width="60" height="8" rx="4" fill="#17243a"/>
+ <text x="26" y="66" fill="#14243b" font-family="Arial,sans-serif" font-size="15" font-weight="700">Mes services</text>
+ <text x="26" y="85" fill="#78869a" font-family="Arial,sans-serif" font-size="9">Tout devient plus facile.</text>
+ <rect x="24" y="103" width="154" height="88" rx="12" fill="#142944"/>
+ <circle cx="61" cy="147" r="20" fill="#d9b56d"/>
+ <path d="M51 147h20M61 137v20" stroke="#142944" stroke-width="3" stroke-linecap="round"/>
+ <text x="91" y="143" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">Espace client</text>
+ <text x="91" y="160" fill="#c4cfdd" font-family="Arial,sans-serif" font-size="8">Accès rapide</text>
+ <rect x="24" y="207" width="154" height="48" rx="9" fill="#fff" stroke="#dce2e9"/>
+ <circle cx="47" cy="231" r="12" fill="#e7c477"/><path d="M42 231h10M47 226v10" stroke="#142944" stroke-width="2"/>
+ <text x="68" y="228" fill="#14243b" font-family="Arial,sans-serif" font-size="10" font-weight="700">Notifications</text><text x="68" y="241" fill="#78869a" font-family="Arial,sans-serif" font-size="8">Restez informé</text>
+ <rect x="24" y="266" width="154" height="48" rx="9" fill="#fff" stroke="#dce2e9"/>
+ <circle cx="47" cy="290" r="12" fill="#e7c477"/><path d="M42 290h10M47 285v10" stroke="#142944" stroke-width="2"/>
+ <text x="68" y="287" fill="#14243b" font-family="Arial,sans-serif" font-size="10" font-weight="700">Mes activités</text><text x="68" y="300" fill="#78869a" font-family="Arial,sans-serif" font-size="8">Suivi en temps réel</text>
+ <rect x="24" y="328" width="154" height="30" rx="8" fill="#d9b56d"/>
 </g>
-<text x="72" y="235" fill="#f5f3ee" font-family="Arial" font-size="29" font-weight="700">APPLICATIONS</text>
-<text x="72" y="273" fill="#d9b56d" font-family="Arial" font-size="20" letter-spacing="3">MOBILES & WEB</text>
-<text x="72" y="310" fill="#a6b1bf" font-family="Arial" font-size="14">Des outils conçus autour de vos besoins.</text>
 </svg>
