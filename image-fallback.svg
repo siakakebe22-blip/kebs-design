@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Visuel KEB'S Design</title>
+  <desc id="desc">Visuel de remplacement dans les tons bleu nuit et or.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset="1" stop-color="#172b40"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#d9b56d" stop-opacity=".22"/><stop offset="1" stop-color="#d9b56d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="600" cy="330" r="330" fill="url(#glow)"/>
+  <rect x="430" y="190" width="340" height="250" rx="18" fill="none" stroke="#d9b56d" stroke-width="5" opacity=".8"/>
+  <circle cx="600" cy="315" r="70" fill="none" stroke="#d9b56d" stroke-width="5" opacity=".8"/>
+  <path d="M455 405l95-100 65 65 45-48 85 83" fill="none" stroke="#d9b56d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  <text x="600" y="535" fill="#f5f3ee" font-family="Arial,Helvetica,sans-serif" font-size="42" font-weight="700" text-anchor="middle" letter-spacing="5">KEB'S DESIGN</text>
+  <text x="600" y="590" fill="#d9b56d" font-family="Arial,Helvetica,sans-serif" font-size="21" text-anchor="middle" letter-spacing="3">VISUEL TEMPORAIREMENT INDISPONIBLE</text>
+</svg>
