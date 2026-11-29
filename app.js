@@ -186,3 +186,44 @@ if (demoGrid) {
   category?.addEventListener("change", updateDemos);
   updateDemos();
 }
+
+// Diaporama publicitaire de la page d'accueil — navigation, autoplay, pause et clavier.
+const promo = document.querySelector(".promo-carousel");
+if (promo) {
+  const slides = [...promo.querySelectorAll(".promo-slide")];
+  const dots = [...promo.querySelectorAll(".promo-dots button")];
+  const counter = promo.querySelector(".promo-counter");
+  const prev = promo.querySelector(".promo-prev");
+  const next = promo.querySelector(".promo-next");
+  const pause = promo.querySelector(".promo-pause");
+  let active = 0;
+  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+  const render = (index) => {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const shown = i === active;
+      slide.classList.toggle("is-active", shown);
+      slide.setAttribute("aria-hidden", String(!shown));
+    });
+    dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === active)));
+    if (counter) counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+  };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const start = () => { stop(); if (!paused) timer = setInterval(() => render(active + 1), 6500); };
+  prev?.addEventListener("click", () => { render(active - 1); start(); });
+  next?.addEventListener("click", () => { render(active + 1); start(); });
+  dots.forEach((dot, i) => dot.addEventListener("click", () => { render(i); start(); }));
+  pause?.addEventListener("click", () => {
+    paused = !paused;
+    pause.textContent = paused ? "▶" : "Ⅱ";
+    pause.setAttribute("aria-label", paused ? "Reprendre le diaporama" : "Mettre en pause le diaporama");
+    if (paused) stop(); else start();
+  });
+  promo.addEventListener("mouseenter", stop);
+  promo.addEventListener("mouseleave", start);
+  promo.addEventListener("focusin", stop);
+  promo.addEventListener("focusout", start);
+  render(0);
+  start();
+}
