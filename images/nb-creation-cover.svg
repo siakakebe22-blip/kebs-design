@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">Nb Création — Salon de couture</title>
+<desc id="desc">Illustration élégante d'un atelier de couture avec mannequin, tissu et accessoires.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17243d"/><stop offset="1" stop-color="#344b68"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d99a"/><stop offset="1" stop-color="#b98539"/></linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<circle cx="950" cy="130" r="250" fill="#fff" opacity=".035"/>
+<path d="M0 650 Q300 560 580 690 T1200 620 V800 H0Z" fill="#0b1427" opacity=".55"/>
+<path d="M690 800 L790 280 Q850 230 910 280 L1010 800Z" fill="#f2e8d8"/>
+<path d="M790 280 Q850 235 910 280 L960 520 Q850 580 740 520Z" fill="#b44d45"/>
+<path d="M790 280 Q850 250 910 280" fill="none" stroke="#e8c982" stroke-width="8"/>
+<path d="M850 280 L850 520" stroke="#f4d99a" stroke-width="5" opacity=".7"/>
+<path d="M720 800 L790 520 L850 560 L910 520 L980 800" fill="#243b58"/>
+<path d="M790 280 L770 210 Q850 160 930 210 L910 280" fill="#e8d5b8"/>
+<path d="M760 208 Q850 130 940 208" fill="none" stroke="#e8c982" stroke-width="12"/>
+<path d="M170 650 L260 350 L350 650" fill="none" stroke="#d9bd85" stroke-width="12" stroke-linecap="round"/>
+<path d="M200 460 Q260 410 320 460 L350 650 H170Z" fill="#d6a95e" opacity=".9"/>
+<path d="M210 480 Q260 520 310 480" fill="none" stroke="#fff1d3" stroke-width="6"/>
+<circle cx="260" cy="320" r="44" fill="#d7b18a"/>
+<path d="M218 320 Q220 250 280 255 Q320 265 302 330 Q280 290 218 320" fill="#191b25"/>
+<text x="95" y="125" fill="#f5d99e" font-family="Georgia,serif" font-size="34" letter-spacing="8">CONAKRY · GUINÉE</text>
+<text x="95" y="235" fill="#fff" font-family="Georgia,serif" font-size="100" font-weight="bold">Nb création</text>
+<text x="100" y="295" fill="#f5d99e" font-family="Arial,sans-serif" font-size="27" letter-spacing="9">SALON DE COUTURE</text>
+<path d="M100 340 H560" stroke="#d8b56e" stroke-width="3"/>
+<text x="100" y="405" fill="#f5eee2" font-family="Georgia,serif" font-size="31" font-style="italic">L'élégance sur mesure,</text>
+<text x="100" y="450" fill="#f5eee2" font-family="Georgia,serif" font-size="31" font-style="italic">le style qui vous ressemble.</text>
+<text x="100" y="710" fill="#f5d99e" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">KEB'S DESIGN · SITE DÉMONSTRATION</text>
+</svg>
